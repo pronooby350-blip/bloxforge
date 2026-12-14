@@ -23,3 +23,11 @@ The starter code is a template: it still needs to be built and tested with your 
 ## Play your mods in BlockForge
 
 Download your mod package (success screen → "Download package (for BlockForge)"). Then, in the BlockForge game, open **Mod Submissions**, enter your BFX code and attach the package.
+
+## Play BlockForge
+
+The game lives in [`/game`](https://pronooby350-blip.github.io/bloxforge/game/).
+
+- **Install it as an app:** open the game in Chrome or Edge and click *Install as App* on the main menu (or the install icon in the address bar). It then opens in its own window and works offline.
+- **Multiplayer:** Main menu → *Multiplayer*, or Pause → *Open to Multiplayer*. Share the 6-letter code; up to 8 players. Block edits, chat (press T), time, weather, PvP and installed mods are shared. Mobs are simulated on each player's own device.
+- **Mods:** mods made on this site in the same browser can be installed in the game with just their BFX code (Mod Submissions screen).

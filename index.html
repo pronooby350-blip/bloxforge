@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLOXFORGE — Build Beyond the Blocks</title>
+<meta name="claude:search" content="BLOXFORGE is a block-game modding platform where people design custom items, weapons, mobs, blocks and more in a six-step mod builder, upload PNG textures, preview them in an inventory view, get a unique submission code and publish mods to a shared gallery. Visitors browse, like, comment on and download mod packages and starter code templates. It looks like a dark green developer dashboard with floating voxel blocks, similar to a mod launcher or mod repository.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101410;--bg2:#171E18;--card:#1D271F;--card2:#223026;--g:#55D66B;--g2:#2E9B4B;--ink:#F3F7F2;--mut:#9AA69B;--bd:#304034;--warn:#E9B949;--err:#E45E5E;--r:12px}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(circle at 1px 1px,rgba(85,214,107,.05) 1px,transparent 0);background-size:16px 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body.rm *,body.rm *::before{animation:none!important;transition:none!important}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.08;margin:0}
+a{color:var(--g)}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,28px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;transition:transform .15s,border-color .15s,background .15s,box-shadow .15s;text-decoration:none}
+.btn:hover{border-color:var(--g);transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.btn.p{background:var(--g);color:#0b130c;border-color:var(--g);box-shadow:0 0 0 0 rgba(85,214,107,.4)}
+.btn.p:hover{box-shadow:0 0 24px rgba(85,214,107,.35)}
+.btn.d{border-color:#5a2a2a;color:#ffb3b3}.btn.d:hover{border-color:var(--err)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+input[type=text],input[type=number],input[type=search],select,textarea{width:100%;min-height:44px;padding:10px 12px;background:#121912;border:1px solid var(--bd);border-radius:10px;font-size:16px;color:var(--ink)}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+label.f{display:grid;gap:6px;font-size:14px;color:var(--mut);font-weight:500}
+label.f .req{color:var(--g)}
+.err-t{color:var(--err);font-size:13px}
+.hide{display:none!important}
+.pix{font-family:'Press Start 2P',monospace}
+.muted{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#152016;border:1px solid var(--bd);font-size:13px;color:var(--mut)}
+.chip.g{color:var(--g);border-color:#2b5a35}
+.scroll{overflow-x:auto}
+.toast{position:fixed;right:16px;bottom:16px;z-index:90;display:grid;gap:8px;width:min(380px,calc(100vw - 32px))}
+.toast div{background:#0d140e;border:1px solid var(--bd);border-left:4px solid var(--g);padding:10px 14px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:tin .25s}
+.toast div.e{border-left-color:var(--err)}.toast div.w{border-left-color:var(--warn)}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+.pixbg{background-color:#1a2a1c;background-image:linear-gradient(45deg,#203324 25%,transparent 25%,transparent 75%,#203324 75%),linear-gradient(45deg,#203324 25%,transparent 25%,transparent 75%,#203324 75%);background-size:16px 16px;background-position:0 0,8px 8px}
+.pixbg img,img.px{image-rendering:pixelated}
+</style>
+<style>
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(16,20,16,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.nav{display:flex;align-items:center;gap:16px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.logo b{font:14px 'Press Start 2P',monospace;letter-spacing:1px}
+.links{display:flex;gap:2px;margin:0 auto}
+.links a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--mut);font:600 13px Inter;letter-spacing:.6px}
+.links a:hover{color:var(--ink);background:var(--bg2)}
+.links a.on{color:var(--g);background:#152016}
+.right{display:flex;gap:6px;align-items:center;flex:none}
+.ib{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:1px solid transparent;background:none;cursor:pointer;color:var(--ink)}
+.ib:hover{border-color:var(--bd);background:var(--bg2)}
+.ib .dot{position:absolute;top:6px;right:6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--g);color:#0b130c;font:700 11px/18px Inter}
+.av{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font:700 14px Inter;background:linear-gradient(135deg,var(--g2),#1d5b2c);color:#fff}
+#burger{display:none}
+@media(max-width:1020px){.links{display:none}#burger{display:grid}.nav{justify-content:space-between}}
+#mnav{position:fixed;inset:64px 0 0 0;z-index:49;background:rgba(12,16,12,.97);padding:16px;display:grid;align-content:start;gap:6px}
+#mnav a{display:block;padding:14px 16px;border-radius:10px;background:var(--bg2);text-decoration:none;color:var(--ink);font:600 15px Inter;letter-spacing:.6px}
+#mnav a.on{color:var(--g);border:1px solid #2b5a35}
+.pop{position:absolute;right:0;top:52px;width:min(360px,92vw);max-height:70vh;overflow:auto;z-index:60;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.pop h3{font-size:15px;padding:6px 8px}
+.ni{display:grid;gap:2px;padding:10px;border-radius:8px;cursor:pointer;font-size:14px}
+.ni:hover{background:var(--bg2)}.ni small{color:var(--mut)}.ni.new{border-left:3px solid var(--g)}
+.banner{background:#2a2410;border-bottom:1px solid #5a4a18;color:#f3dd9a;font-size:14px;padding:8px 0}
+main{min-height:70vh}
+section{padding:48px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.sh h2{font-size:clamp(24px,3vw,32px)}
+footer{border-top:1px solid var(--bd);padding:28px 0;color:var(--mut);font-size:14px;margin-top:40px}
+</style>
+<style>
+/* hero */
+.hero{position:relative;min-height:min(640px,88vh);display:grid;align-items:center;overflow:hidden;border-bottom:1px solid var(--bd);background:radial-gradient(ellipse at 70% 40%,rgba(85,214,107,.16),transparent 60%),linear-gradient(180deg,#0f1a11,#101410)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;z-index:2;padding:80px 0}
+.hero h1{font-size:clamp(38px,7vw,76px);letter-spacing:-1px;max-width:12ch}
+.hero h1 span{color:var(--g);text-shadow:0 0 30px rgba(85,214,107,.45)}
+.tag{font:12px 'Press Start 2P',monospace;color:var(--g);letter-spacing:1px;margin-bottom:18px;display:block}
+.hero p{font-size:clamp(17px,2vw,20px);color:#c9d3c8;max-width:52ch;margin:18px 0 28px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+.stat{padding:20px}
+.stat b{display:block;font:700 clamp(30px,4vw,44px) 'Space Grotesk';color:var(--g)}
+.stat span{color:var(--mut);font-size:14px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:10px}
+.cat{display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer;transition:border-color .15s,transform .15s;text-align:left;color:var(--ink)}
+.cat:hover{border-color:var(--g);transform:translateY(-2px)}
+.cat small{display:block;color:var(--mut);font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;counter-reset:s}
+.step{padding:20px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:#152016;border:1px solid #2b5a35;color:var(--g);font:12px 'Press Start 2P';margin-bottom:12px}
+.step h3{font-size:18px;margin-bottom:6px}
+.empty{padding:28px;text-align:center;color:var(--mut);display:grid;gap:12px;justify-items:center}
+/* mod card */
+.mc{overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,border-color .18s,box-shadow .18s}
+.mc:hover{transform:translateY(-3px);border-color:#3c6a46;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.mc .im{aspect-ratio:16/10;display:grid;place-items:center;border-bottom:1px solid var(--bd)}
+.mc .im img{width:46%;height:auto;max-height:80%;object-fit:contain}
+.mc .bd{padding:14px;display:grid;gap:8px;flex:1}
+.mc h3{font-size:19px}
+.mc .meta{display:flex;flex-wrap:wrap;gap:6px}
+.mc .nums{display:flex;gap:14px;color:var(--mut);font-size:13px;margin-top:auto;align-items:center}
+.mc .nums .btn{margin-left:auto}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#c9d3c8;font-size:14px}
+</style>
+<style>
+/* builder */
+.prog{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.prog button{flex:1 0 auto;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg2);color:var(--mut);cursor:pointer;font:600 13px Inter;min-height:44px}
+.prog button i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#0e150f;font:10px 'Press Start 2P'}
+.prog button.on{border-color:var(--g);color:var(--ink)}.prog button.on i{background:var(--g);color:#0b130c}
+.prog button.ok i{background:#1f4a28;color:var(--g)}
+.bar{height:6px;border-radius:3px;background:#0e150f;overflow:hidden;margin:10px 0 22px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--g));transition:width .4s}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:12px}
+.tc{padding:16px;text-align:left;cursor:pointer;display:grid;gap:8px;transition:transform .15s,border-color .15s,box-shadow .15s;color:var(--ink);position:relative}
+.tc:hover{transform:translateY(-3px);border-color:#3c6a46}
+.tc.sel{border-color:var(--g);box-shadow:0 0 0 1px var(--g),0 0 26px rgba(85,214,107,.2);background:#1d2e21}
+.tc.sel::after{content:'✓';position:absolute;top:10px;right:12px;color:var(--g);font-weight:700}
+.tc.add{border-style:dashed}
+.tc b{font:700 17px 'Space Grotesk'}.tc span{font-size:13px;color:var(--mut)}
+.icon{width:40px;height:40px;image-rendering:pixelated}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:20px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.pane{padding:20px;display:grid;gap:16px}
+.sum{position:sticky;top:84px;padding:18px;display:grid;gap:10px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:14px}.sum dt{color:var(--mut)}.sum dd{margin:0;overflow-wrap:anywhere}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--bd);background:#121912;cursor:pointer}
+.opt input{accent-color:var(--g);width:18px;height:18px}
+.opt:has(input:checked){border-color:var(--g);background:#183020}
+.drop{border:2px dashed #3c6a46;border-radius:14px;padding:28px;text-align:center;display:grid;gap:10px;justify-items:center;transition:background .2s,border-color .2s}
+.drop.over{background:#183020;border-color:var(--g)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr));gap:12px}
+.as{overflow:hidden;display:grid}
+.as .th{aspect-ratio:1;display:grid;place-items:center;cursor:zoom-in;position:relative}
+.as .th img{width:64%;height:64%;object-fit:contain}
+.as .th .pg{position:absolute;left:10px;right:10px;bottom:10px;height:6px;border-radius:3px;background:#0b130c;overflow:hidden}.as .th .pg i{display:block;height:100%;background:var(--g);transition:width .2s}
+.as .th .pg.ind i{width:40%!important;animation:ind 1s infinite linear}
+@keyframes ind{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+.as .bd{padding:10px;display:grid;gap:6px;font-size:13px}
+.as .bd select{min-height:36px;padding:4px 8px;font-size:14px}
+.as .acts{display:flex;gap:6px;flex-wrap:wrap}
+.star{color:var(--warn)}
+.recipe{display:grid;grid-template-columns:repeat(3,minmax(0,92px));gap:6px}
+.recipe input{min-height:52px;text-align:center;font-size:13px;padding:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--bg2);color:var(--mut);cursor:pointer;font-weight:600;font-size:14px}
+.tabs button.on{background:#183020;color:var(--g);border-color:var(--g)}
+.inv{display:inline-grid;gap:10px;padding:14px;background:#c6c6c6;border:3px solid #000;box-shadow:inset 3px 3px #fff,inset -3px -3px #555;color:#3f3f3f;border-radius:4px}
+.inv .row9{display:grid;grid-template-columns:repeat(9,var(--sl));--sl:clamp(30px,8vw,48px)}
+.slot{width:var(--sl);height:var(--sl);background:#8b8b8b;border:2px solid;border-color:#373737 #fff #fff #373737;display:grid;place-items:center;position:relative}
+.slot img{width:80%;height:80%;image-rendering:pixelated;object-fit:contain}
+.slot.hl{background:#a8a8ff}
+.tip{background:rgba(16,0,16,.94);border:2px solid #2a0d5e;color:#fff;padding:8px 10px;border-radius:4px;font:14px/1.45 Inter;max-width:300px}
+.r-common{color:#fff}.r-uncommon{color:#ffff55}.r-rare{color:#55ffff}.r-epic{color:#ff55ff}.r-legendary{color:#ffaa00}
+.code{font:clamp(22px,4.6vw,40px) 'Press Start 2P',monospace;color:var(--g);letter-spacing:2px;padding:22px;border-radius:14px;background:#0b130c;border:1px solid #2b5a35;text-shadow:0 0 18px rgba(85,214,107,.5);text-align:center;overflow-wrap:anywhere}
+.succ{text-align:center;display:grid;gap:18px;justify-items:center;padding:36px 20px}
+.burst{width:84px;height:84px;border-radius:20px;display:grid;place-items:center;background:#183020;border:1px solid var(--g);font-size:40px;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+pre{background:#0b100c;border:1px solid var(--bd);border-radius:10px;padding:14px;overflow:auto;max-height:60vh;font:13px/1.5 ui-monospace,Menlo,monospace;color:#cfe8d2;margin:0}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+.modal>.card{width:min(860px,100%);max-height:92vh;overflow:auto;padding:20px;display:grid;gap:14px}
+.mh{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.errs{border:1px solid #5a2a2a;background:#241414;border-radius:10px;padding:14px;display:grid;gap:6px}
+.errs a{color:#ffb3b3;cursor:pointer}
+.kv{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:6px 14px;font-size:14px}.kv dt{color:var(--mut)}.kv dd{margin:0;overflow-wrap:anywhere}
+.side{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px}
+@media(max-width:820px){.side{grid-template-columns:1fr}}
+.toc{position:sticky;top:84px;display:grid;gap:4px;align-self:start}
+.toc a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--mut);font-size:14px}
+.toc a:hover{color:var(--ink);background:var(--bg2)}
+.doc h2{font-size:26px;margin:30px 0 10px}.doc h3{font-size:19px;margin:20px 0 8px}.doc p,.doc li{color:#d3dcd2;max-width:70ch}
+.doc code{background:#0b130c;border:1px solid var(--bd);padding:1px 6px;border-radius:5px;font-size:14px}
+.post{padding:14px;display:grid;gap:6px}
+.post .who{display:flex;gap:10px;align-items:center;font-size:14px}
+.filters{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:820px){.filters{grid-template-columns:1fr 1fr}.filters>:first-child{grid-column:1/-1}}
+.mtop{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:28px;align-items:start}
+@media(max-width:820px){.mtop{grid-template-columns:1fr}}
+.mtop .im{aspect-ratio:1;border-radius:14px;border:1px solid var(--bd);display:grid;place-items:center}
+.mtop .im img{width:58%;height:58%;object-fit:contain}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.thumbs button{width:64px;height:64px;border-radius:8px;border:1px solid var(--bd);padding:6px;cursor:pointer}.thumbs button.on{border-color:var(--g)}
+.thumbs img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.likebtn.on{background:#183020;border-color:var(--g);color:var(--g)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--bd)}th{color:var(--mut);font-weight:600}
+</style>
+</head><body>
+<div id="banner" class="banner hide"><div class="wrap" id="bannerTxt"></div></div>
+<header><div class="wrap nav">
+ <a class="logo" href="#home" aria-label="BLOXFORGE home"><svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#55D66B" d="M8 1 15 4.5 8 8 1 4.5z"/><path fill="#3fb257" d="M3 4.5h2v1H3zM9 2.5h2v1H9zM6 5h2v1H6zM11 5h2v1h-2z"/><path fill="#7a5233" d="M1 4.5 8 8v7L1 11.5z"/><path fill="#5d3e27" d="M15 4.5 8 8v7l7-3.5z"/><path fill="#55D66B" d="M1 4.5 8 8v2L1 6.5z"/><path fill="#3fb257" d="M15 4.5 8 8v2l7-3.5z"/><path fill="#4b311f" d="M3 9h1v1H3zM5 11h1v1H5zM11 10h1v1h-1zM13 8h1v1h-1z"/></svg><b>BLOXFORGE</b></a>
+ <nav class="links" id="links" aria-label="Main"></nav>
+ <div class="right">
+  <div style="position:relative"><button class="ib" id="bell" aria-label="Notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span class="dot hide" id="bellDot">0</span></button><div class="pop card hide" id="notifPop"></div></div>
+  <a class="ib" href="#settings" aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
+  <a class="ib" href="#profile" aria-label="Profile" id="avBtn"><span class="av" id="av">?</span></a>
+  <button class="ib" id="burger" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ </div></div></header>
+<div id="mnav" class="hide"></div>
+<main id="view"><div class="wrap" style="padding:80px 0;color:var(--mut)">Loading BLOXFORGE…</div></main>
+<footer><div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between"><span><b class="pix" style="font-size:11px;color:var(--g)">BLOXFORGE</b> · Build beyond the blocks. An independent fan modding tool, not affiliated with Mojang or Microsoft.</span><span id="modeNote"></span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="modal"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+<script>
+{
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=()=>Date.now();
+const fmtN=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'K':n>=1e3?(n/1e3).toFixed(1)+'K':String(n);
+const ago=t=>{const s=(now()-t)/1000;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';if(s<2592000)return Math.floor(s/86400)+' d ago';return new Date(t).toLocaleDateString();};
+const rid=(n=16)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return[...a].map(b=>(b&15).toString(16)).join('');};
+const safeUrl=u=>typeof u=='string'&&(u.startsWith('/_blob/')||u.startsWith('data:image/png')||u.startsWith('blob:'))?u:'';
+function toast(m,k){const T=$('#toast');for(const o of T.children)if(o.textContent==m)o.remove();const d=document.createElement('div');if(k)d.className=k;d.textContent=m;T.appendChild(d);while(T.children.length>3)T.firstChild.remove();setTimeout(()=>d.remove(),k=='e'?4500:3200);if(k=='e')Snd.play('err');}
+
+// ---------- sound ----------
+const Snd={ctx:null,on:true,
+ play(k){if(!this.on)return;try{if(!this.ctx)this.ctx=new(window.AudioContext||window.webkitAudioContext)();const c=this.ctx;if(c.state=='suspended')c.resume();const t=c.currentTime;
+  const tone=(f,d,type,v,at)=>{const o=c.createOscillator(),g=c.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t+(at||0));g.gain.setValueAtTime(0,t+(at||0));g.gain.linearRampToValueAtTime(v||.04,t+(at||0)+.01);g.gain.exponentialRampToValueAtTime(.0005,t+(at||0)+d);o.connect(g);g.connect(c.destination);o.start(t+(at||0));o.stop(t+(at||0)+d+.05);};
+  if(k=='click')tone(660,.06,'square',.025);
+  if(k=='select'){tone(520,.07,'square',.03);tone(780,.09,'square',.03,.06);}
+  if(k=='success'){[523,659,784,1046].forEach((f,i)=>tone(f,.22,'triangle',.06,i*.09));}
+  if(k=='err'){tone(220,.18,'sawtooth',.04);tone(160,.22,'sawtooth',.04,.1);}
+  if(k=='pop')tone(900,.08,'sine',.05);
+  if(k=='like'){tone(700,.08,'triangle',.05);tone(1050,.12,'triangle',.05,.07);}
+ }catch(e){}}};
+document.addEventListener('click',e=>{const b=e.target.closest('button,.btn,a.ib');if(b&&!b.dataset.silent)Snd.play('click');},true);
+
+// ---------- data layer ----------
+// Shared:  pub/<uid> {mods:{id:mod}}  likes/<uid> {m:{modId:1}}  dl/<uid> {m:{modId:n}}  comments/<uid> {c:[..]}  posts/<uid> {p:[..]}  codes/<uid> {c:[..]}
+// Private: data/users/<uid>/<draftId>, data/users/<uid>/profile
+const LocalDB={ // minimal stand-in used only when the shared store is unavailable
+ key:p=>'bfx:'+p,listeners:[],
+ doc(path){const self=this;return{id:path.split('/').pop(),path,
+  async get(){const v=localStorage.getItem(self.key(path));return{id:path.split('/').pop(),exists:v!=null,data:()=>v?JSON.parse(v):undefined,metadata:{fromCache:false}};},
+  async set(d){localStorage.setItem(self.key(path),JSON.stringify(d));self.fire(path);},
+  async update(d){const v=JSON.parse(localStorage.getItem(self.key(path))||'null');if(!v)throw{code:'invalid_argument',message:'missing'};const m=(a,b)=>{for(const k in b){if(b[k]&&typeof b[k]=='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]=='object')m(a[k],b[k]);else a[k]=b[k];}};m(v,d);localStorage.setItem(self.key(path),JSON.stringify(v));self.fire(path);},
+  async delete(){localStorage.removeItem(self.key(path));self.fire(path);}};},
+ collection(path){const self=this;const snap=()=>{const docs=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k.startsWith('bfx:'+path+'/'))continue;const rest=k.slice(('bfx:'+path+'/').length);if(rest.includes('/'))continue;const v=JSON.parse(localStorage.getItem(k));docs.push({id:rest,exists:true,data:()=>v,metadata:{fromCache:false}});}return{docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false},docChanges:()=>[]};};
+  return{path,doc:id=>self.doc(path+'/'+id),get:async()=>snap(),onSnapshot(cb){const l={path,cb:()=>cb(snap())};self.listeners.push(l);setTimeout(l.cb,0);return()=>{self.listeners=self.listeners.filter(x=>x!=l);};}};},
+ fire(path){const col=path.split('/').slice(0,-1).join('/');for(const l of this.listeners)if(l.path==col)setTimeout(l.cb,0);}};
+let localOK=true;try{localStorage.setItem('bfx:t','1');}catch(e){localOK=false;}
+
+const S={db:null,user:null,assets:null,downloads:null,uid:null,mode:'connecting',me:null,canWrite:true,isOwner:false,
+ pub:{},likes:{},dl:{},comments:{},posts:{},codes:{},drafts:{},profile:{},names:{},loaded:{pub:false},
+ get mods(){const out=[];for(const u in this.pub){const m=(this.pub[u]&&this.pub[u].mods)||{};for(const id in m)if(m[id]&&m[id].id)out.push(Object.assign({},m[id],{owner:u}));}return out;},
+ likeCount(id){let n=0;for(const u in this.likes)if(this.likes[u]&&this.likes[u].m&&this.likes[u].m[id])n++;return n;},
+ dlCount(id){let n=0;for(const u in this.dl){const v=this.dl[u]&&this.dl[u].m&&this.dl[u].m[id];if(v)n+=v;}return n;},
+ commentsFor(id){const out=[];for(const u in this.comments){for(const c of(this.comments[u]&&this.comments[u].c)||[])if(c.modId==id)out.push(Object.assign({},c,{by:u}));}return out.sort((a,b)=>b.at-a.at);},
+ allPosts(){const out=[];for(const u in this.posts)for(const p of(this.posts[u]&&this.posts[u].p)||[])out.push(Object.assign({},p,{by:u}));return out.sort((a,b)=>b.at-a.at);},
+ allCodes(){const s=new Set();for(const u in this.codes)for(const c of(this.codes[u]&&this.codes[u].c)||[])s.add(c);for(const id in this.drafts)if(this.drafts[id].code)s.add(this.drafts[id].code);return s;},
+ name(uid){if(uid==this.uid&&this.me&&this.me.name)return this.me.name;return this.names[uid]||(uid=='local'?'You (this browser)':'Creator');}};
+const DB=()=>S.db||LocalDB;
+const writeQ={};async function write(path,fn){ // serialize writes per document
+ const prev=writeQ[path]||Promise.resolve();const p=prev.catch(()=>{}).then(fn);writeQ[path]=p;return p;}
+function dbErr(e){const c=e&&e.code;if(c=='quota_exceeded')toast('Storage is full: delete some drafts or mods and try again.','e');else if(c=='invalid_argument'){S.canWrite=false;toast('You can browse, but this sharing level does not allow saving here.','e');}else toast('Could not save: '+((e&&e.message)||'unknown error'),'e');throw e;}
+
+async function initData(){
+ const tm=setTimeout(()=>{if(S.mode=='connecting'){S.mode='local';startLocal();}},12000);
+ let db=null,user=null;try{[db,user]=await Promise.all([window.claude?claude.use('db'):null,window.claude?claude.use('user'):null]);}catch(e){}
+ clearTimeout(tm);if(S.mode=='local')return;
+ try{S.assets=window.claude?await claude.use('assets'):null;}catch(e){}try{S.downloads=window.claude?await claude.use('downloads'):null;}catch(e){}
+ S.user=user;let uid=null;if(user){try{uid=await user.id();}catch(e){}try{S.me=await user.me();}catch(e){}try{S.isOwner=!!(await user.isOwner());}catch(e){}try{const c=await user.can('data.write');if(c===false)S.canWrite=false;}catch(e){}}
+ if(db&&uid){S.db=db;S.uid=uid;S.mode='shared';}else{S.mode='local';startLocal();return;}
+ subscribeAll();}
+function startLocal(){S.uid='local';S.me={name:'You'};S.db=null;if(!localOK){S.canWrite=false;}subscribeAll();}
+function subscribeAll(){const d=DB();
+ const col=(name,key)=>{const t=setTimeout(()=>{if(!S.loaded[key])banner('Shared data is taking a while to load — what you see may be out of date.');},10000);
+  d.collection(name).onSnapshot(snap=>{const o={};for(const doc of snap.docs)o[doc.id]=doc.data();S[key]=o;if(!snap.metadata.fromCache){S.loaded[key]=true;clearTimeout(t);}resolveNames();App.refresh(key);},e=>{clearTimeout(t);console.warn(name,e);S.loaded[key]=true;App.refresh(key);});};
+ col('pub','pub');col('likes','likes');col('dl','dl');col('comments','comments');col('posts','posts');col('codes','codes');
+ d.collection('data/users/'+S.uid).onSnapshot(snap=>{const o={};let prof=null;for(const doc of snap.docs){if(doc.id=='profile')prof=doc.data();else o[doc.id]=doc.data();}S.drafts=o;if(prof)S.profile=Object.assign({},prof);S.loaded.drafts=true;applyPrefs();App.refresh('drafts');},e=>{console.warn('drafts',e);S.loaded.drafts=true;});
+ App.refresh('mode');}
+let nameBusy=false;async function resolveNames(){if(!S.user||nameBusy)return;const ids=new Set([...Object.keys(S.pub),...Object.keys(S.comments),...Object.keys(S.posts)]);const need=[...ids].filter(i=>!(i in S.names));if(!need.length)return;nameBusy=true;try{const ps=await S.user.profiles(need);for(const i of need)S.names[i]=(ps&&ps[i]&&ps[i].name)||'';App.refresh('names');}catch(e){for(const i of need)S.names[i]='';}nameBusy=false;}
+function banner(t){$('#bannerTxt').textContent=t;$('#banner').classList.toggle('hide',!t);}
+function applyPrefs(){const p=S.profile;Snd.on=p.sound!==false;document.body.classList.toggle('rm',!!p.reduceMotion);}
+async function saveProfile(patch){Object.assign(S.profile,patch);applyPrefs();if(!S.canWrite)return;const ref=DB().doc('data/users/'+S.uid+'/profile');await write(ref.path,()=>ref.set(Object.assign({},S.profile))).catch(dbErr);}
+
+// ---------- mutations ----------
+async function saveDraft(d){if(!S.canWrite){toast('Saving is not available at your sharing level.','e');throw new Error('readonly');}const ref=DB().doc('data/users/'+S.uid+'/'+d.id);S.drafts[d.id]=d;await write(ref.path,()=>ref.set(JSON.parse(JSON.stringify(d)))).catch(dbErr);}
+async function deleteDraft(id){const ref=DB().doc('data/users/'+S.uid+'/'+id);delete S.drafts[id];await write(ref.path,()=>ref.delete()).catch(dbErr);}
+async function recordCode(code,old){const ref=DB().doc('codes/'+S.uid);const cur=((S.codes[S.uid]&&S.codes[S.uid].c)||[]).filter(c=>c!=old);cur.push(code);S.codes[S.uid]={c:cur};await write(ref.path,()=>ref.set({c:cur.slice(-500)})).catch(dbErr);}
+async function publishMod(d){const mod=packForPublish(d);const ref=DB().doc('pub/'+S.uid);const cur=Object.assign({},(S.pub[S.uid]&&S.pub[S.uid].mods)||{});cur[mod.id]=mod;S.pub[S.uid]={mods:cur};
+ const size=JSON.stringify({mods:cur}).length;if(size>240000){toast('Your published mods have too much text to store together. Shorten descriptions or unpublish an older mod.','e');throw new Error('size');}
+ await write(ref.path,()=>ref.set({mods:cur})).catch(dbErr);return mod;}
+async function unpublish(id,owner){owner=owner||S.uid;const ref=DB().doc('pub/'+owner);const cur=Object.assign({},(S.pub[owner]&&S.pub[owner].mods)||{});delete cur[id];S.pub[owner]={mods:cur};await write(ref.path,()=>ref.set({mods:cur})).catch(dbErr);
+ if(owner==S.uid&&S.drafts[id]){const d=Object.assign({},S.drafts[id],{status:'draft'});await saveDraft(d);}}
+async function toggleLike(id){if(!S.canWrite)return toast('Liking needs Contributor access to this page.','e');const ref=DB().doc('likes/'+S.uid);const m=Object.assign({},(S.likes[S.uid]&&S.likes[S.uid].m)||{});if(m[id])delete m[id];else m[id]=1;S.likes[S.uid]={m};App.refresh('likes');await write(ref.path,()=>ref.set({m})).catch(dbErr);}
+async function countDownload(id){if(!S.canWrite)return;const ref=DB().doc('dl/'+S.uid);const m=Object.assign({},(S.dl[S.uid]&&S.dl[S.uid].m)||{});if(m[id])return;m[id]=1;S.dl[S.uid]={m};await write(ref.path,()=>ref.set({m})).catch(()=>{});}
+async function addComment(modId,text){const ref=DB().doc('comments/'+S.uid);const c=((S.comments[S.uid]&&S.comments[S.uid].c)||[]).slice();c.push({id:rid(8),modId,text:text.slice(0,600),at:now()});const keep=c.slice(-300);S.comments[S.uid]={c:keep};App.refresh('comments');await write(ref.path,()=>ref.set({c:keep})).catch(dbErr);}
+async function delComment(cid){const ref=DB().doc('comments/'+S.uid);const c=((S.comments[S.uid]&&S.comments[S.uid].c)||[]).filter(x=>x.id!=cid);S.comments[S.uid]={c};App.refresh('comments');await write(ref.path,()=>ref.set({c})).catch(dbErr);}
+async function addPost(text,tag){const ref=DB().doc('posts/'+S.uid);const p=((S.posts[S.uid]&&S.posts[S.uid].p)||[]).slice();p.push({id:rid(8),text:text.slice(0,1200),tag,at:now()});const keep=p.slice(-150);S.posts[S.uid]={p:keep};App.refresh('posts');await write(ref.path,()=>ref.set({p:keep})).catch(dbErr);}
+async function delPost(id){const ref=DB().doc('posts/'+S.uid);const p=((S.posts[S.uid]&&S.posts[S.uid].p)||[]).filter(x=>x.id!=id);S.posts[S.uid]={p};App.refresh('posts');await write(ref.path,()=>ref.set({p})).catch(dbErr);}
+
+// ---------- submission codes ----------
+const ALPHA='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+function checkChar(s){let sum=0;for(let i=0;i<s.length;i++){let v=ALPHA.indexOf(s[i]);if(i%2==0){v*=2;if(v>=32)v=(v%32)+1;}sum+=v;}return ALPHA[(32-(sum%32))%32];}
+function newCode(){const taken=S.allCodes();for(let tries=0;tries<50;tries++){const a=new Uint8Array(11);crypto.getRandomValues(a);const body=[...a].map(b=>ALPHA[b&31]).join('');const full=body+checkChar(body);const code='BFX-'+full.slice(0,4)+'-'+full.slice(4,8)+'-'+full.slice(8,12);if(!taken.has(code))return code;}throw new Error('Could not create a unique code');}
+function normCode(s){const c=String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/O/g,'0').replace(/I/g,'1');const body=c.startsWith('BFX')?c.slice(3):c;if(body.length!=12)return null;if(![...body].every(ch=>ALPHA.includes(ch)))return null;if(checkChar(body.slice(0,11))!=body[11])return null;return'BFX-'+body.slice(0,4)+'-'+body.slice(4,8)+'-'+body.slice(8);}
+window.BFX={S,$,$$,esc,toast,Snd,fmtN,ago,rid,safeUrl,DB,write,dbErr,initData,saveDraft,deleteDraft,recordCode,publishMod,unpublish,toggleLike,countDownload,addComment,delComment,addPost,delPost,newCode,normCode,saveProfile,banner,now};
+}
+
+{
+'use strict';
+const{S,$,$$,esc,toast,Snd,rid,safeUrl,saveDraft,recordCode,newCode,now}=BFX;
+// ---------- pixel icons ----------
+const PAL={g:'#55D66B',G:'#2E9B4B',b:'#7a5233',B:'#4b311f',s:'#c9d1d9',S:'#8b949e',w:'#f3f7f2',r:'#e45e5e',y:'#e9b949',p:'#b47cff',c:'#5fd3e6',k:'#1b1f1b',o:'#f29a3b',e:'#3fd4a0'};
+const ICONS={
+ item:['....yyyy....','...yyyyyy...','..yyywyyyy..','..yyyyyyyy..','..yyyyyyyy..','...yyyyyy...','....yyyy....','.....yy.....','.....bb.....','.....bb.....','....BBBB....','............'],
+ weapon:['.........ss.','........sws.','.......sws..','......sws...','.....sws....','....sws.....','.y.sws......','..ysw.......','..by........','.b..y.......','b...........','............'],
+ armor:['.ss......ss.','.sSs....sSs.','.sSSssssSSs.','..sSSSSSSs..','..sSSwSSSs..','..sSSSSSSs..','..sSSSSSSs..','..sSSSSSSs..','..ssssssss..','............','............','............'],
+ mob:['..gggggggg..','..gGggggGg..','..gkkggkkg..','..gkkggkkg..','..ggkkkkgg..','..gkkkkkkg..','..gkggggkg..','..gggggggg..','...gg..gg...','...gg..gg...','...GG..GG...','............'],
+ block:['....gggg....','..gggGgggg..','gggggggGgggg','bggggggggggB','bbbgggggBBBB','bbbbggBBBBBB','bbbbbbBBBBBB','bbBbbbBBBkBB','bbbbbbBBBBBB','..bbbbBBBB..','....bbBB....','............'],
+ tool:['..sssssss...','.sSSSSSSSs..','.s...bb..s..','......bb....','.......bb...','........bb..','.........bb.','..........b.','............','............','............','............'],
+ biome:['....gg..gg..','...gggg.gggg','..ggGgg.gGgg','...gggg..bb.','....bb...bb.','....bb...bb.','cccccccccccc','cwcccccccccc','gggggggggggg','bbbbbbbbbbbb','bbbbBbbbbbbb','............'],
+ dimension:['kkkkkkkkkkkk','kppppppppppk','kpPpppppPppk','kppppppppppk','kpppPpppppPk','kppppppppppk','kpPpppppPppk','kppppppppppk','kppppPpppppk','kppppppppppk','kkkkkkkkkkkk','............'],
+ structure:['.....rr.....','....rrrr....','...rrrrrr...','..rrrrrrrr..','..wwwwwwww..','..wwbbwwww..','..wwbbwccw..','..wwbbwccw..','..wwbbwwww..','..wwwwwwww..','............','............'],
+ food:['.....bG.....','......G.....','...rrrrrr...','..rrwrrrrr..','.rrwrrrrrrr.','.rrrrrrrrrr.','.rrrrrrrrrr.','..rrrrrrrr..','...rrrrrr...','............','............','............'],
+ potion:['....kwwk....','.....ww.....','....wwww....','...w....w...','..wppppppw..','..wpwppppw..','..wppppppw..','..wppppppw..','...wwwwww...','............','............','............'],
+ animation:['............','..ww........','..wwww......','..wwwwww....','..wwwwwwww..','..wwwwwwwww.','..wwwwwwww..','..wwwwww....','..wwww......','..ww........','............','............'],
+ sound:['......w.....','.....ww..w..','..wwwww.w.w.','..wwwww.w..w','..wwwww.w..w','..wwwww.w.w.','.....ww..w..','......w.....','............','............','............','............'],
+ gui:['ssssssssssss','sggggggggggs','ssssssssssss','skkskkskkkks','skkskkskkkks','ssssssssssss','skkskkskkkks','skkskkskkkks','ssssssssssss','............','............','............'],
+ gameplay:['....ssss....','..ss.ss.ss..','..s.ssss.s..','.ssss..ssss.','.ss.s..s.ss.','.ssss..ssss.','..s.ssss.s..','..ss.ss.ss..','....ssss....','............','............','............'],
+ other:['...yyyyy....','..yy...yy...','.......yy...','......yy....','.....yy.....','.....yy.....','............','.....yy.....','.....yy.....','............','............','............'],
+};
+function icon(k,cls){const g=ICONS[k]||ICONS.other;let r='';g.forEach((row,y)=>[...row].forEach((ch,x)=>{if(PAL[ch])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${PAL[ch]}"/>`;}));return`<svg class="${cls||'icon'}" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;}
+
+// ---------- mod types & fields ----------
+const N=(k,l,min,max,def,step,o)=>Object.assign({k,l,t:'num',min,max,def,step:step||1},o||{});
+const SEL=(k,l,opts,def,o)=>Object.assign({k,l,t:'sel',opts,def:def||opts[0]},o||{});
+const TX=(k,l,ph,o)=>Object.assign({k,l,t:'text',ph:ph||''},o||{});
+const TA=(k,l,ph,o)=>Object.assign({k,l,t:'area',ph:ph||''},o||{});
+const TG=(k,l,def)=>({k,l,t:'tog',def:!!def});
+const CO=(k,l,def)=>({k,l,t:'color',def});
+const RC={k:'recipe',l:'Crafting recipe (3×3, item ids, leave blank for empty)',t:'recipe'};
+const RAR=SEL('rarity','Rarity',['common','uncommon','rare','epic','legendary']);
+const TYPES=[
+ {k:'item',n:'Custom Item',d:'Gems, ingots, keys, collectibles and everyday objects.',cat:'Items',kinds:['Item texture','Icon'],f:[RAR,N('stack','Stack size',1,64,64),SEL('use','Usability',['None (material)','Right-click use','Consumable','Throwable','Placeable']),TX('lore','Item description / lore line','Shimmers faintly in the dark.'),RC]},
+ {k:'weapon',n:'Custom Weapon',d:'Swords, axes, bows, staffs and anything that hits hard.',cat:'Weapons',kinds:['Weapon texture','Icon'],f:[SEL('kind','Weapon type',['Sword','Axe','Bow','Crossbow','Trident','Staff','Dagger','Other']),N('damage','Weapon damage',1,100,8,.5),N('speed','Attack speed (per second)',.1,4,1.6,.1),N('durability','Durability',1,10000,1561),RAR,TX('ability','Special ability','Lifesteal on critical hits'),TX('effects','Special effects','Green particle trail when attacking'),RC]},
+ {k:'armor',n:'Custom Armor',d:'Helmets, chestplates, leggings, boots and full sets.',cat:'Armor',kinds:['Armor texture','Icon'],f:[TX('material','Armor material name','Emerald'),N('helmet','Helmet protection',0,20,3),N('chest','Chestplate protection',0,20,8),N('legs','Leggings protection',0,20,6),N('boots','Boots protection',0,20,3),N('toughness','Toughness',0,20,2,.5),N('durability','Durability multiplier',1,100,33),TX('ability','Special ability','Night vision while wearing the helmet'),TX('setBonus','Full-set bonus','+20% movement speed')]},
+ {k:'mob',n:'Custom Mob',d:'Creatures, monsters, pets and bosses with their own behaviour.',cat:'Mobs',kinds:['Mob texture','Spawn egg / icon'],f:[N('health','Health',1,2000,20),SEL('hostility','Hostility',['Passive','Neutral','Hostile','Boss']),SEL('movement','Movement behavior',['Walks','Flies','Swims','Hops','Stationary','Burrows']),N('speed','Movement speed (blocks/s)',0,20,2.5,.1),N('attack','Attack damage',0,100,4,.5),TX('drops','Drops','2–4 emerald shards, 1 rare core (5%)'),TX('biomes','Spawn biomes','Forest, Jungle'),SEL('time','Spawn time',['Any time','Day only','Night only','Thunderstorms']),SEL('light','Spawn light level',['Any','Dark only (0–7)','Bright only (8–15)']),N('group','Group size',1,20,2),N('size','Size (blocks tall)',.2,20,1.8,.1)]},
+ {k:'block',n:'Custom Block',d:'Ores, decorative blocks, machines and building materials.',cat:'Blocks',kinds:['Block texture (all sides)','Top texture','Side texture','Bottom texture'],f:[N('hardness','Hardness',0,100,3,.1),N('resistance','Blast resistance',0,3600,6,.5),TX('drop','Drop item','itself'),SEL('tool','Mining tool',['Any','Pickaxe','Axe','Shovel','Hoe','Shears']),SEL('tier','Required tool tier',['None','Wood','Stone','Iron','Diamond','Nether Steel']),N('light','Light level',0,15,0),TG('transparent','Transparent / see-through'),TG('gravity','Falls like sand'),TX('interaction','Special interaction','Right-click opens a custom crafting menu'),RC]},
+ {k:'tool',n:'Custom Tool',d:'Pickaxes, shovels, hoes, multitools and utility gadgets.',cat:'Tools',kinds:['Tool texture','Icon'],f:[SEL('kind','Tool type',['Pickaxe','Axe','Shovel','Hoe','Shears','Multitool','Other']),SEL('level','Mining level',['Wood','Stone','Iron','Diamond','Nether Steel']),N('miningSpeed','Mining speed',1,50,8,.5),N('durability','Durability',1,10000,1561),N('enchant','Enchantability',0,50,10),TX('ability','Special ability','Mines a 3×3 area while sneaking'),RC]},
+ {k:'biome',n:'Custom Biome',d:'New landscapes with their own colours, blocks and creatures.',cat:'Biomes',kinds:['Grass / foliage swatch','Preview image','Icon'],f:[N('temp','Temperature',-1,2,.8,.05),N('downfall','Downfall (rain)',0,1,.4,.05),CO('grass','Grass colour','#5bbf4a'),CO('foliage','Foliage colour','#3f9a32'),CO('water','Water colour','#3f76e4'),CO('sky','Sky colour','#78a7ff'),TX('surface','Surface block','grass_block'),TX('filler','Filler block','dirt'),TA('features','Features','Giant mushrooms, crystal spires, small lakes'),TX('mobs','Mobs that spawn','Glow foxes, emerald golems'),N('weight','Rarity weight',1,100,10)]},
+ {k:'dimension',n:'Custom Dimension',d:'Whole new worlds reached through portals.',cat:'Dimensions',kinds:['Portal texture','Sky texture','Icon'],f:[CO('sky','Sky colour','#2a1640'),CO('fog','Fog colour','#4b2a6e'),SEL('terrain','Terrain style',['Floating islands','Caverns','Flat','Normal hills','Amplified']),TG('ceiling','Has a bedrock ceiling'),N('gravity','Gravity multiplier',.1,3,1,.05),N('ambient','Ambient light',0,1,.1,.05),TX('frame','Portal frame block','crying_obsidian'),TX('igniter','Portal igniter item','echo_shard'),TX('biomes','Biomes inside','Amethyst wastes, Void reef')]},
+ {k:'structure',n:'Custom Structure',d:'Ruins, towers, dungeons, villages and hidden vaults.',cat:'Structures',kinds:['Preview image','Block palette','Icon'],f:[N('sx','Width (X)',1,256,15),N('sy','Height (Y)',1,256,10),N('sz','Length (Z)',1,256,15),TX('biomes','Spawn biomes','Desert, Badlands'),N('spacing','Average spacing (chunks)',4,200,32),TG('underground','Generates underground'),TA('loot','Loot','Gold ingots, enchanted books, a rare map'),TX('mobs','Guardians / mobs','Husks, a mini-boss')]},
+ {k:'food',n:'Custom Food',d:'Meals, snacks, drinks and magical treats.',cat:'Items',kinds:['Food texture','Icon'],f:[N('hunger','Hunger restored',1,20,6),N('saturation','Saturation',0,20,7.2,.1),N('eatTime','Eating time (s)',.2,10,1.6,.1),TX('effects','Effects when eaten','Regeneration II for 5 s'),TG('always','Can always be eaten'),N('stack','Stack size',1,64,64),RC]},
+ {k:'potion',n:'Custom Potion',d:'Brewable effects, splash potions and lingering clouds.',cat:'Items',kinds:['Bottle texture','Effect icon'],f:[TX('effect','Effect name','Featherweight'),N('duration','Duration (s)',1,3600,180),N('amp','Amplifier level',1,10,1),CO('color','Liquid colour','#b47cff'),TX('ingredient','Brewing ingredient','Phantom feather'),TX('base','Base potion','Awkward potion'),TG('splash','Splash version'),TG('lingering','Lingering version')]},
+ {k:'animation',n:'Custom Animation',d:'Movement for items, mobs, players or blocks.',cat:'Other',kinds:['Sprite sheet','Keyframe reference','Icon'],f:[SEL('target','Animates',['Item','Mob','Player','Block','Particle']),N('length','Length (s)',.1,60,2,.1),N('fps','Frames per second',1,60,20),TG('loop','Loops'),SEL('trigger','Trigger',['Always','On use','On hit','On idle','On walk','Custom event']),TA('keys','Keyframes','0.0s idle → 0.5s raise arm → 1.0s swing')]},
+ {k:'sound',n:'Custom Sound',d:'Sound events, music and ambience (described here; audio files are added later).',cat:'Other',kinds:['Icon','Waveform image'],f:[TX('event','Sound event id','entity.emerald_golem.step'),SEL('category','Category',['Master','Music','Records','Weather','Blocks','Hostile','Neutral','Players','Ambient','Voice']),N('volume','Volume',0,2,1,.05),N('pitch','Pitch',.5,2,1,.05),TX('subtitle','Subtitle','Emerald golem stomps'),TA('describe','What it should sound like','A heavy crystalline thud with a soft chime')]},
+ {k:'gui',n:'Custom GUI',d:'Menus, inventories, HUD overlays and screens.',cat:'UI',kinds:['GUI texture','Icon','Mock-up'],f:[SEL('screen','Screen type',['Container','Crafting station','HUD overlay','Settings menu','Book / journal','Other']),N('w','Width (px)',16,512,176),N('h','Height (px)',16,512,166),N('slots','Item slots',0,200,27),TX('opens','Opened by','Right-clicking the Forge Table'),TA('buttons','Buttons & controls','Craft button, page tabs, a progress bar')]},
+ {k:'gameplay',n:'Gameplay Modification',d:'New rules, mechanics, difficulty and quality-of-life tweaks.',cat:'Gameplay',kinds:['Icon','Screenshot'],f:[SEL('area','What it changes',['Combat','Survival / hunger','World rules','Progression','Movement','Quality of life','Multiplayer','Other']),SEL('side','Runs on',['Client','Server','Both']),TG('toggle','Can be toggled with a gamerule / config',true),TA('config','Configuration options','keepXpOnDeath = true\nsprintCost = 0.5')]},
+ {k:'other',n:'Other',d:'Anything else — mix ideas or invent a new category.',cat:'Other',kinds:['Texture','Icon','Other asset'],f:[TX('what','What kind of mod is this?','A mini-game, a tweak, a resource…'),TA('attrs','Custom attributes (one per line, key = value)','power = 9001')]},
+];
+const TYPE=Object.fromEntries(TYPES.map(t=>[t.k,t]));
+const CATS=['Weapons','Armor','Mobs','Blocks','Items','Tools','Biomes','Dimensions','Structures','Gameplay','UI','Quality of Life','Other'];
+const CAT_ICON={Weapons:'weapon',Armor:'armor',Mobs:'mob',Blocks:'block',Items:'item',Tools:'tool',Biomes:'biome',Dimensions:'dimension',Structures:'structure',Gameplay:'gameplay',UI:'gui','Quality of Life':'gameplay',Other:'other'};
+const LOADERS=['Fabric','Forge','NeoForge','Quilt','Bedrock Add-on','Standalone concept'];
+const EDITIONS=['Java Edition','Bedrock Edition','Both'];
+const VERSIONS=['1.21.x','1.20.x','1.19.x','1.18.x','1.16.5','1.12.2','Latest Bedrock'];
+const STEPS=['Mod type','Information','Assets','Behavior','Preview','Generate'];
+const ASSET_KINDS=['Item texture','Weapon texture','Armor texture','Block texture','Mob texture','Icon','GUI texture','Other'];
+
+// ---------- builder state ----------
+const WIP_KEY=()=>'bfx:wip:'+(S.uid||'anon');
+function blank(){return{id:'mod_'+rid(16),code:null,status:'draft',type:null,extra:[],info:{name:'',short:'',long:'',category:'',edition:'Java Edition',loaders:S.profile.loader?[S.profile.loader]:[],mcVersion:'1.21.x',author:S.profile.author||(S.me&&S.me.name)||'',version:'1.0.0',tags:[]},assets:[],behavior:{text:'',fields:{}},createdAt:now(),updatedAt:now()};}
+const B={st:null,step:0,errs:{},prevTab:'card',
+ load(){try{const v=localStorage.getItem(WIP_KEY());if(v){const s=JSON.parse(v);this.st=s.st;this.step=s.step||0;}}catch(e){}if(!this.st)this.st=blank();},
+ persist(){try{localStorage.setItem(WIP_KEY(),JSON.stringify({st:this.st,step:this.step}));}catch(e){}},
+ reset(){this.st=blank();this.step=0;this.errs={};this.persist();},
+ edit(d){this.st=JSON.parse(JSON.stringify(d));this.step=1;this.persist();location.hash='#builder';}};
+window.BFXB={B,TYPES,TYPE,CATS,CAT_ICON,LOADERS,EDITIONS,VERSIONS,icon,STEPS,ASSET_KINDS};
+
+// ---------- validation ----------
+function validate(st,upto){const e=[];const i=st.info;
+ const add=(step,field,msg)=>e.push({step,field,msg});
+ if(!st.type)add(0,'type','Choose a mod type.');
+ if(upto>=1){if(i.name.trim().length<3)add(1,'name','Mod name needs at least 3 characters.');if(i.name.length>40)add(1,'name','Mod name must be 40 characters or fewer.');
+  if(i.short.trim().length<10)add(1,'short','Short description needs at least 10 characters.');if(i.short.length>140)add(1,'short','Short description must be 140 characters or fewer.');
+  if(!i.category)add(1,'category','Pick a category.');if(!i.loaders.length)add(1,'loaders','Pick at least one mod loader.');if(!i.author.trim())add(1,'author','Enter an author name.');
+  if(!/^\d+\.\d+(\.\d+)?([-+][\w.]+)?$/.test(i.version.trim()))add(1,'version','Version should look like 1.0.0.');
+  if(i.edition=='Bedrock Edition'&&i.loaders.some(l=>['Fabric','Forge','NeoForge','Quilt'].includes(l)))add(1,'loaders','Fabric, Forge, NeoForge and Quilt are Java-only; choose Bedrock Add-on or Standalone concept.');}
+ if(upto>=2){if(!st.assets.length)add(2,'assets','Upload at least one PNG asset.');if(st.assets.some(a=>a.uploading))add(2,'assets','Wait for uploads to finish.');if(st.assets.length&&!st.assets.some(a=>a.primary))add(2,'assets','Mark one asset as the main image (★).');}
+ if(upto>=3){if(st.behavior.text.trim().length<20)add(3,'behavior','Describe what your mod should do (at least 20 characters).');
+  const t=TYPE[st.type];if(t)for(const f of t.f){const v=st.behavior.fields[f.k];if(f.t=='num'&&v!==undefined&&v!==''){const n=+v;if(isNaN(n)||n<f.min||n>f.max)add(3,'f_'+f.k,`${f.l} must be between ${f.min} and ${f.max}.`);}}}
+ return e;}
+
+// ---------- render ----------
+function render(root){if(!B.st)B.load();const st=B.st,step=B.step;
+ const done=k=>!validate(st,k).some(x=>x.step==k);
+ root.innerHTML=`<section><div class="wrap"><div class="sh"><div><span class="tag">MOD BUILDER</span><h2>${st.info.name?esc(st.info.name):'Forge a new mod'}</h2><p class="muted" style="margin:6px 0 0">${st.code?'Editing a saved draft · code '+esc(st.code):'Your progress is kept on this device while you work.'}</p></div><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="bNew">Start over</button><a class="btn sm" href="#mods">My mods</a></div></div>
+ <div class="prog" role="tablist">${STEPS.map((s,i)=>`<button role="tab" aria-selected="${i==step}" data-s="${i}" class="${i==step?'on':''} ${i<step&&done(i)?'ok':''}"><i>${i<step&&done(i)?'✓':i+1}</i>${s}</button>`).join('')}</div>
+ <div class="bar"><i style="width:${(step+1)/STEPS.length*100}%"></i></div><div id="bStep"></div>
+ <div style="display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap"><button class="btn" id="bBack" ${step==0?'disabled':''}>← Back</button>${step<5?`<button class="btn p" id="bNext">${step==4?'Continue to generate':'Next step'} →</button>`:''}</div></div></section>`;
+ $('#bNew').onclick=()=>{if(confirmInline($('#bNew'),'Discard current progress?'))return;B.reset();render(root);};
+ root.querySelectorAll('.prog button').forEach(b=>b.onclick=()=>{const to=+b.dataset.s;if(to>step){const errs=validate(st,to-1).filter(x=>x.step<to);if(errs.length){showErrs(errs);return;}}B.step=to;B.persist();render(root);window.scrollTo({top:0,behavior:'smooth'});});
+ $('#bBack').onclick=()=>{B.step=Math.max(0,step-1);B.persist();render(root);};
+ const nx=$('#bNext');if(nx)nx.onclick=()=>{const errs=validate(st,step).filter(x=>x.step==step);if(errs.length){showErrs(errs);B.errs=Object.fromEntries(errs.map(e=>[e.field,e.msg]));renderStep();return;}B.errs={};B.step++;B.persist();Snd.play('select');render(root);window.scrollTo({top:0,behavior:'smooth'});};
+ const renderStep=()=>[step0,step1,step2,step3,step4,step5][step]($('#bStep'),()=>render(root));renderStep();}
+function confirmInline(btn,msg){if(btn.dataset.armed){delete btn.dataset.armed;return false;}btn.dataset.armed=1;const t=btn.textContent;btn.textContent=msg+' Tap again';setTimeout(()=>{if(btn.isConnected){btn.textContent=t;delete btn.dataset.armed;}},3500);return true;}
+function showErrs(errs){toast(errs[0].msg,'e');}
+const fe=k=>B.errs[k]?`<span class="err-t">${esc(B.errs[k])}</span>`:'';
+
+function step0(el){const st=B.st;el.innerHTML=`<h3 style="font-size:22px;margin-bottom:6px">Choose your mod type</h3><p class="muted" style="margin:0 0 16px">Pick one primary type. You can tag extra categories below.</p>
+ <div class="types">${TYPES.map(t=>`<button class="card tc ${st.type==t.k?'sel':''}" data-k="${t.k}" aria-pressed="${st.type==t.k}">${icon(t.k)}<b>${t.n}</b><span>${t.d}</span></button>`).join('')}</div>
+ ${st.type?`<div class="card pane" style="margin-top:18px"><b>Additional categories (optional)</b><div class="opts">${CATS.map(c=>`<label class="opt"><input type="checkbox" data-x="${esc(c)}" ${st.extra.includes(c)?'checked':''}>${c}</label>`).join('')}</div></div>`:''}${fe('type')}`;
+ el.querySelectorAll('.tc').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(st.type!=k){st.type=k;st.behavior.fields={};if(!st.info.category)st.info.category=TYPE[k].cat;}B.persist();Snd.play('select');step0(el);});
+ el.querySelectorAll('[data-x]').forEach(c=>c.onchange=()=>{const v=c.dataset.x;st.extra=c.checked?[...st.extra,v]:st.extra.filter(x=>x!=v);B.persist();});}
+
+function step1(el){const i=B.st.info;el.innerHTML=`<div class="card pane"><h3 style="font-size:22px">Mod information</h3>
+ <div class="fg"><label class="f">Mod name <span class="req">*</span><input type="text" id="iName" maxlength="40" value="${esc(i.name)}" placeholder="Emerald Blade">${fe('name')}</label>
+ <label class="f">Mod version <span class="req">*</span><input type="text" id="iVer" value="${esc(i.version)}" placeholder="1.0.0">${fe('version')}</label>
+ <label class="f">Author name <span class="req">*</span><input type="text" id="iAuthor" maxlength="40" value="${esc(i.author)}">${fe('author')}</label>
+ <label class="f">Mod category <span class="req">*</span><select id="iCat"><option value="">Choose…</option>${CATS.map(c=>`<option ${i.category==c?'selected':''}>${c}</option>`).join('')}</select>${fe('category')}</label></div>
+ <label class="f">Short description <span class="req">*</span> <span id="cShort">${i.short.length}/140</span><input type="text" id="iShort" maxlength="140" value="${esc(i.short)}" placeholder="A legendary emerald sword that glows in the dark.">${fe('short')}</label>
+ <label class="f">Detailed description<textarea id="iLong" maxlength="4000" placeholder="Tell players everything: how to get it, how it works, what makes it special.">${esc(i.long)}</textarea></label>
+ <div class="fg"><div class="f" style="display:grid;gap:6px"><span class="muted" style="font-size:14px">Game edition <span class="req">*</span></span><div class="opts">${EDITIONS.map(e=>`<label class="opt"><input type="radio" name="ed" value="${e}" ${i.edition==e?'checked':''}>${e}</label>`).join('')}</div></div>
+ <label class="f">Game version<select id="iMc">${VERSIONS.map(v=>`<option ${i.mcVersion==v?'selected':''}>${v}</option>`).join('')}</select></label></div>
+ <div style="display:grid;gap:6px"><span class="muted" style="font-size:14px">Mod loader compatibility <span class="req">*</span></span><div class="opts">${LOADERS.map(l=>`<label class="opt"><input type="checkbox" data-l="${l}" ${i.loaders.includes(l)?'checked':''}>${l}</label>`).join('')}</div>${fe('loaders')}</div>
+ <label class="f">Tags (comma separated, up to 8)<input type="text" id="iTags" value="${esc(i.tags.join(', '))}" placeholder="sword, emerald, legendary"></label></div>`;
+ const bind=(id,k,f)=>{const e=$('#'+id);e.oninput=()=>{i[k]=f?f(e.value):e.value;B.persist();if(id=='iShort')$('#cShort').textContent=e.value.length+'/140';};};
+ bind('iName','name');bind('iVer','version');bind('iAuthor','author');bind('iShort','short');bind('iLong','long');bind('iCat','category');bind('iMc','mcVersion');
+ bind('iTags','tags',v=>v.split(',').map(s=>s.trim().toLowerCase().replace(/[^\w\- ]/g,'')).filter(Boolean).slice(0,8));
+ el.querySelectorAll('[name=ed]').forEach(r=>r.onchange=()=>{i.edition=r.value;B.persist();});
+ el.querySelectorAll('[data-l]').forEach(c=>c.onchange=()=>{const l=c.dataset.l;i.loaders=c.checked?[...new Set([...i.loaders,l])]:i.loaders.filter(x=>x!=l);B.persist();});}
+
+// ---------- assets ----------
+const MAXB=()=>S.assets?2*1024*1024:350*1024;
+async function readPng(file,onProg){if(file.type!='image/png'&&!/\.png$/i.test(file.name))throw new Error(file.name+': only PNG files are supported.');if(file.size>MAXB())throw new Error(`${file.name}: ${(file.size/1024).toFixed(0)} KB is over the ${(MAXB()/1024)|0} KB limit.`);
+ const buf=await new Promise((res,rej)=>{const r=new FileReader();r.onprogress=e=>e.lengthComputable&&onProg(e.loaded/e.total);r.onload=()=>res(r.result);r.onerror=()=>rej(new Error('Could not read '+file.name));r.readAsArrayBuffer(file);});
+ const sig=new Uint8Array(buf.slice(0,8));if(![137,80,78,71,13,10,26,10].every((v,k)=>sig[k]==v))throw new Error(file.name+' is not a valid PNG file.');
+ const blob=new Blob([buf],{type:'image/png'});const url=URL.createObjectURL(blob);
+ const dim=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res([im.naturalWidth,im.naturalHeight]);im.onerror=()=>rej(new Error(file.name+' could not be decoded.'));im.src=url;});
+ if(dim[0]<4||dim[1]<4)throw new Error(`${file.name}: ${dim[0]}×${dim[1]} is too small (minimum 4×4).`);if(dim[0]>2048||dim[1]>2048)throw new Error(`${file.name}: ${dim[0]}×${dim[1]} is too large (maximum 2048×2048).`);
+ return{blob,url,w:dim[0],h:dim[1],buf};}
+function warnFor(a){const p2=n=>(n&(n-1))==0;const w=[];if(!p2(a.w)||!p2(a.h))w.push('not a power of two');if(/Item|Weapon|Icon|Block/.test(a.kind)&&a.w!=a.h)w.push('not square');if(/Item|Weapon|Icon/.test(a.kind)&&a.w>128)w.push('large for an item');return w;}
+async function addFiles(files,el,replaceIdx){const st=B.st;const type=TYPE[st.type];
+ for(const file of files){if(replaceIdx===undefined&&st.assets.length>=12){toast('You can upload up to 12 assets.','w');break;}
+  const a={tmp:rid(6),name:file.name.slice(0,60),kind:type?type.kinds[0]:'Other',w:0,h:0,size:file.size,url:'',uploading:true,prog:0,primary:false};
+  if(replaceIdx!==undefined){a.kind=st.assets[replaceIdx].kind;a.primary=st.assets[replaceIdx].primary;st.assets[replaceIdx]=a;}else{if(!st.assets.length)a.primary=true;st.assets.push(a);}
+  drawGal(el);
+  try{const r=await readPng(file,p=>{a.prog=p*.6;updProg(a);});a.w=r.w;a.h=r.h;a.prog=.6;a.url=r.url;updProg(a,true);
+   if(S.assets){const up=await S.assets.upload(r.blob);a.aid=up.id;a.url=up.url||('/_blob/'+up.id);}
+   else{a.url=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(r.blob);});}
+   a.uploading=false;a.prog=1;delete a.tmp;Snd.play('pop');}
+  catch(e){const k=st.assets.indexOf(a);if(k>=0)st.assets.splice(k,1);toast((e&&e.message)||'Upload failed','e');}
+  B.persist();drawGal(el);}}
+function updProg(a,ind){const n=document.querySelector(`[data-tmp="${a.tmp}"] .pg`);if(!n)return;n.classList.toggle('ind',!!ind);n.firstChild.style.width=(a.prog*100)+'%';}
+function step2(el){el.innerHTML=`<div class="card pane"><h3 style="font-size:22px">Upload PNG assets</h3><p class="muted" style="margin:0">Textures, icons, GUI art and anything else your mod needs. PNG only, up to ${(MAXB()/1024)|0} KB each, 4–2048 px. Pixel-art sizes like 16×16 or 32×32 work best.</p>
+ <div class="drop" id="drop">${icon('block','icon')}<b>Drag and drop PNG files here</b><span class="muted">or</span><label class="btn p">Browse files<input type="file" id="fileIn" accept="image/png" multiple class="hide"></label></div>${fe('assets')}
+ <div class="gal" id="gal"></div></div>`;
+ const drop=$('#drop');['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+ drop.addEventListener('drop',e=>addFiles([...e.dataTransfer.files],$('#gal')));$('#fileIn').onchange=e=>{addFiles([...e.target.files],$('#gal'));e.target.value='';};drawGal($('#gal'));}
+function drawGal(el){if(!el)return;const st=B.st;if(!st.assets.length){el.innerHTML='';return;}
+ el.innerHTML=st.assets.map((a,k)=>{const w=a.uploading?[]:warnFor(a);return`<div class="card as" ${a.tmp?`data-tmp="${a.tmp}"`:''}><div class="th pixbg" data-k="${k}" role="button" tabindex="0" aria-label="Preview ${esc(a.name)}">${a.url?`<img alt="${esc(a.name)}" src="${esc(safeUrl(a.url))}">`:''}${a.uploading?`<div class="pg"><i style="width:${a.prog*100}%"></i></div>`:''}</div>
+  <div class="bd"><b style="overflow-wrap:anywhere">${a.primary?'<span class="star">★</span> ':''}${esc(a.name)}</b><span class="muted">${a.uploading?'Uploading…':`${a.w}×${a.h} · ${(a.size/1024).toFixed(1)} KB`}${w.length?` · <span style="color:var(--warn)">${w.join(', ')}</span>`:''}</span>
+  <select data-kind="${k}" aria-label="Asset type">${[...new Set([...(TYPE[st.type]?TYPE[st.type].kinds:[]),...ASSET_KINDS])].map(o=>`<option ${a.kind==o?'selected':''}>${o}</option>`).join('')}</select>
+  <div class="acts"><button class="btn sm" data-main="${k}" ${a.primary?'disabled':''}>★ Main</button><label class="btn sm">Replace<input type="file" accept="image/png" class="hide" data-rep="${k}"></label><button class="btn sm d" data-del="${k}">Remove</button></div></div></div>`;}).join('');
+ el.querySelectorAll('[data-k]').forEach(t=>{const open=()=>{const a=st.assets[+t.dataset.k];if(a&&a.url)previewModal(a);};t.onclick=open;t.onkeydown=e=>{if(e.key=='Enter')open();};});
+ el.querySelectorAll('[data-kind]').forEach(s=>s.onchange=()=>{st.assets[+s.dataset.kind].kind=s.value;B.persist();drawGal(el);});
+ el.querySelectorAll('[data-main]').forEach(b=>b.onclick=()=>{st.assets.forEach((a,k)=>a.primary=k==+b.dataset.main);B.persist();drawGal(el);});
+ el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const k=+b.dataset.del;const was=st.assets[k].primary;st.assets.splice(k,1);if(was&&st.assets[0])st.assets[0].primary=true;B.persist();drawGal(el);});
+ el.querySelectorAll('[data-rep]').forEach(i=>i.onchange=e=>{if(e.target.files[0])addFiles([e.target.files[0]],el,+i.dataset.rep);});}
+function previewModal(a){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card"><div class="mh"><h3>${esc(a.name)}</h3><button class="btn sm" data-x>Close</button></div><div class="pixbg" style="border-radius:12px;display:grid;place-items:center;padding:30px"><img class="px" alt="${esc(a.name)}" src="${esc(safeUrl(a.url))}" style="width:min(70vw,${Math.max(256,Math.min(512,a.w*16))}px);height:auto;max-height:60vh;object-fit:contain"></div><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">${a.w}×${a.h}px</span><span class="chip">${(a.size/1024).toFixed(1)} KB</span><span class="chip">${esc(a.kind)}</span></div></div>`;
+ m.onclick=e=>{if(e.target==m||e.target.dataset.x!==undefined)m.remove();};document.addEventListener('keydown',function k(e){if(e.key=='Escape'){m.remove();document.removeEventListener('keydown',k);}});$('#modal').appendChild(m);}
+window.BFXB.previewModal=previewModal;
+
+// ---------- behavior ----------
+function fieldHTML(f,v){const id='f_'+f.k;if(v===undefined)v=f.def!==undefined?f.def:'';
+ if(f.t=='num')return`<label class="f">${esc(f.l)}<input type="number" id="${id}" data-f="${f.k}" min="${f.min}" max="${f.max}" step="${f.step}" value="${esc(v)}">${fe(id)}</label>`;
+ if(f.t=='sel')return`<label class="f">${esc(f.l)}<select id="${id}" data-f="${f.k}">${f.opts.map(o=>`<option ${v==o?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+ if(f.t=='text')return`<label class="f">${esc(f.l)}<input type="text" id="${id}" data-f="${f.k}" maxlength="160" value="${esc(v)}" placeholder="${esc(f.ph)}"></label>`;
+ if(f.t=='area')return`<label class="f" style="grid-column:1/-1">${esc(f.l)}<textarea id="${id}" data-f="${f.k}" maxlength="1500" placeholder="${esc(f.ph)}" style="min-height:90px">${esc(v)}</textarea></label>`;
+ if(f.t=='tog')return`<label class="opt" style="align-self:end"><input type="checkbox" data-f="${f.k}" ${v===true||v==='true'?'checked':''}>${esc(f.l)}</label>`;
+ if(f.t=='color')return`<label class="f">${esc(f.l)}<input type="color" data-f="${f.k}" value="${esc(v||'#55d66b')}" style="width:100%;height:44px;border:1px solid var(--bd);border-radius:10px;background:#121912"></label>`;
+ if(f.t=='recipe'){const r=Array.isArray(v)?v:new Array(9).fill('');return`<div class="f" style="grid-column:1/-1;display:grid;gap:6px"><span class="muted" style="font-size:14px">${esc(f.l)}</span><div class="recipe">${r.map((x,k)=>`<input type="text" data-rc="${k}" maxlength="24" value="${esc(x)}" aria-label="Recipe slot ${k+1}" placeholder="·">`).join('')}</div></div>`;}
+ return'';}
+function step3(el){const st=B.st,t=TYPE[st.type];const F=st.behavior.fields;
+ el.innerHTML=`<div class="two"><div class="card pane"><h3 style="font-size:22px">What should your mod do?</h3>
+ <textarea id="bText" style="min-height:200px" maxlength="6000" placeholder="Describe your modification in detail...
+
+Example:
+Create a legendary emerald sword that deals additional damage, has a glowing green texture, and creates a green particle effect when attacking.">${esc(st.behavior.text)}</textarea>${fe('behavior')}
+ <h3 style="font-size:18px;margin-top:6px">${esc(t.n)} settings</h3><div class="fg" id="flds">${t.f.map(f=>fieldHTML(f,F[f.k])).join('')}</div></div>
+ <aside class="card sum" id="sum"></aside></div>`;
+ const upd=()=>{B.persist();drawSum();};
+ $('#bText').oninput=e=>{st.behavior.text=e.target.value;upd();};
+ el.querySelectorAll('[data-f]').forEach(inp=>{const f=t.f.find(x=>x.k==inp.dataset.f);if(F[f.k]===undefined&&f.def!==undefined)F[f.k]=f.def;inp.oninput=inp.onchange=()=>{F[f.k]=inp.type=='checkbox'?inp.checked:inp.type=='number'?(inp.value===''?'':+inp.value):inp.value;upd();};});
+ el.querySelectorAll('[data-rc]').forEach(inp=>inp.oninput=()=>{const r=Array.isArray(F.recipe)?F.recipe.slice():new Array(9).fill('');r[+inp.dataset.rc]=inp.value.trim().toLowerCase().replace(/[^a-z0-9_:]/g,'_');F.recipe=r;upd();});
+ B.persist();drawSum();}
+function drawSum(){const el=$('#sum');if(!el)return;const st=B.st,t=TYPE[st.type],i=st.info,F=st.behavior.fields;const main=st.assets.find(a=>a.primary)||st.assets[0];
+ const done=6-[...new Set(validate(st,3).map(e=>e.step))].length;
+ el.innerHTML=`<b style="font:700 16px 'Space Grotesk'">Live summary</b><div class="pixbg" style="border-radius:10px;display:grid;place-items:center;height:120px">${main&&main.url?`<img class="px" alt="" src="${esc(safeUrl(main.url))}" style="height:72px;width:auto">`:icon(st.type,'icon')}</div>
+ <dl><dt>Type</dt><dd>${esc(t?t.n:'—')}</dd><dt>Name</dt><dd>${esc(i.name||'—')}</dd><dt>Version</dt><dd>${esc(i.version)}</dd><dt>Loaders</dt><dd>${esc(i.loaders.join(', ')||'—')}</dd><dt>Assets</dt><dd>${st.assets.length}</dd>
+ ${t?t.f.filter(f=>f.t!='recipe'&&F[f.k]!==undefined&&F[f.k]!=='').slice(0,8).map(f=>`<dt>${esc(f.l.replace(/ \(.*/,''))}</dt><dd>${f.t=='color'?`<span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${esc(/^#[0-9a-f]{6}$/i.test(F[f.k])?F[f.k]:'#000')}"></span> `:''}${esc(String(F[f.k]))}</dd>`).join(''):''}
+ <dt>Words</dt><dd>${(st.behavior.text.trim().match(/\S+/g)||[]).length}</dd></dl>
+ <div class="bar" style="margin:4px 0"><i style="width:${done/6*100}%"></i></div><span class="muted" style="font-size:13px">${done} of 6 sections ready</span>`;}
+
+// ---------- preview ----------
+function attrs(st){const t=TYPE[st.type],F=st.behavior.fields;if(!t)return[];return t.f.filter(f=>f.t!='recipe').map(f=>{let v=F[f.k];if(v===undefined)v=f.def;if(v===undefined||v==='')return null;if(f.t=='tog')v=v?'Yes':'No';return[f.l,String(v),f.t=='color'];}).filter(Boolean);}
+function cardHTML(m,opts){const main=(m.assets||[]).find(a=>a.primary)||(m.assets||[])[0];opts=opts||{};
+ return`<article class="card mc"><div class="im pixbg">${main&&main.url?`<img alt="${esc(m.info.name)}" class="px" src="${esc(safeUrl(main.url))}">`:icon(m.type,'icon')}</div><div class="bd"><div class="meta"><span class="chip g">${esc(m.info.category||'')}</span><span class="chip">v${esc(m.info.version)}</span></div><h3>${esc(m.info.name||'Untitled mod')}</h3><span class="muted" style="font-size:13px">by ${esc(m.info.author||'unknown')}</span><p class="clamp" style="margin:0">${esc(m.info.short)}</p>
+ <div class="nums"><span title="Downloads">⬇ ${opts.dl!==undefined?opts.dl:0}</span><span title="Likes">♥ ${opts.likes!==undefined?opts.likes:0}</span>${opts.link?`<a class="btn sm" href="${opts.link}">View Mod</a>`:''}</div></div></article>`;}
+function tooltip(st){const r=st.behavior.fields.rarity||'common';const at=attrs(st).filter(a=>!/Rarity|description|lore/i.test(a[0])).slice(0,5);const lore=st.behavior.fields.lore;
+ return`<div class="tip"><div class="r-${esc(r)}" style="font-weight:700">${esc(st.info.name||'Untitled')}</div>${lore?`<div style="color:#aaa;font-style:italic">${esc(lore)}</div>`:''}${at.map(a=>`<div style="color:#5555ff">${esc(a[0].replace(/ \(.*/,''))}: ${esc(a[1])}</div>`).join('')}<div style="color:#5555ff;margin-top:4px">${esc(st.info.author?'by '+st.info.author:'')}</div><div style="color:#666;font-size:12px">bloxforge:${esc(slug(st.info.name))}</div></div>`;}
+const slug=s=>String(s||'mod').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40)||'mod';
+window.BFXB.slug=slug;window.BFXB.cardHTML=cardHTML;window.BFXB.attrs=attrs;window.BFXB.tooltip=tooltip;
+function invHTML(st){const main=st.assets.find(a=>a.primary)||st.assets[0];const img=main&&main.url?`<img alt="" src="${esc(safeUrl(main.url))}">`:'';const n=st.behavior.fields.stack>1?st.behavior.fields.stack:'';
+ const row=(fill)=>`<div class="row9">${Array.from({length:9},(_,k)=>`<div class="slot ${fill&&k==0?'hl':''}">${fill&&k==0?img:''}${fill&&k==0&&n?`<span style="position:absolute;right:2px;bottom:0;color:#fff;font:700 12px Inter;text-shadow:1px 1px #000">${n}</span>`:''}</div>`).join('')}</div>`;
+ return`<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start"><div class="inv"><b style="font:600 14px Inter">Inventory</b>${row(false)}${row(false)}${row(false)}<div style="height:6px"></div>${row(true)}</div>${tooltip(st)}</div>`;}
+function step4(el){const st=B.st,i=st.info;const tabs=[['card','Mod Card'],['inv','Inventory'],['assets','Assets'],['config','Configuration']];const tab=B.prevTab;
+ el.innerHTML=`<div class="card pane"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3 style="font-size:22px">Preview your mod</h3><div class="tabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" aria-selected="${tab==k}" class="${tab==k?'on':''}" data-t="${k}">${n}</button>`).join('')}</div></div><div id="pv"></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-go="0">Edit type</button><button class="btn sm" data-go="1">Edit info</button><button class="btn sm" data-go="2">Edit assets</button><button class="btn sm" data-go="3">Edit behavior</button></div></div>`;
+ el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{B.prevTab=b.dataset.t;step4(el);});
+ el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{B.step=+b.dataset.go;B.persist();location.hash='#builder';App.go('builder');});
+ const pv=$('#pv');
+ if(tab=='card')pv.innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:20px" class="pvc"><div>${cardHTML(st)}</div><div style="display:grid;gap:10px;align-content:start"><h3>${esc(i.name)}</h3><p style="margin:0;color:#d3dcd2">${esc(i.long||i.short)}</p><dl class="kv"><dt>Type</dt><dd>${esc(TYPE[st.type].n)}</dd><dt>Category</dt><dd>${esc([i.category,...st.extra].join(', '))}</dd><dt>Edition</dt><dd>${esc(i.edition)} · ${esc(i.mcVersion)}</dd><dt>Loaders</dt><dd>${esc(i.loaders.join(', '))}</dd><dt>Author</dt><dd>${esc(i.author)}</dd><dt>Version</dt><dd>${esc(i.version)}</dd><dt>Tags</dt><dd>${esc(i.tags.join(', ')||'—')}</dd></dl></div></div><style>@media(max-width:700px){.pvc{grid-template-columns:1fr!important}}</style>`;
+ if(tab=='inv')pv.innerHTML=invHTML(st);
+ if(tab=='assets'){pv.innerHTML=`<div class="gal">${st.assets.map((a,k)=>`<div class="card as"><div class="th pixbg" data-k="${k}">${`<img alt="" src="${esc(safeUrl(a.url))}">`}</div><div class="bd"><b>${a.primary?'★ ':''}${esc(a.name)}</b><span class="muted">${esc(a.kind)} · ${a.w}×${a.h}</span></div></div>`).join('')}</div>`;pv.querySelectorAll('[data-k]').forEach(t=>t.onclick=()=>previewModal(st.assets[+t.dataset.k]));}
+ if(tab=='config'){const r=st.behavior.fields.recipe;pv.innerHTML=`<dl class="kv">${attrs(st).map(a=>`<dt>${esc(a[0])}</dt><dd>${esc(a[1])}</dd>`).join('')}</dl>${Array.isArray(r)&&r.some(Boolean)?`<b>Crafting recipe</b><div class="recipe">${r.map(x=>`<div class="card" style="min-height:52px;display:grid;place-items:center;font-size:12px;padding:4px;text-align:center">${esc(x||'·')}</div>`).join('')}</div>`:''}<b>Behavior</b><p style="white-space:pre-wrap;margin:0;color:#d3dcd2">${esc(st.behavior.text)}</p>`;}}
+
+// ---------- generate ----------
+function packageOf(st){const c=JSON.parse(JSON.stringify(st));c.assets=c.assets.map(a=>({aid:a.aid||null,url:a.url,name:a.name,kind:a.kind,w:a.w,h:a.h,size:a.size,primary:!!a.primary}));c.schema='bloxforge.mod/1';return c;}
+window.BFXB.packageOf=packageOf;
+function step5(el,rerender){const st=B.st;
+ if(st.code&&B.justMade){return success(el,rerender);}
+ el.innerHTML=`<div class="card pane" style="text-align:center;justify-items:center"><h3 style="font-size:24px">Generate your submission code</h3><p class="muted" style="max-width:60ch;margin:0">We'll check every field and asset, save your mod as a draft, and give you a unique code that points to it. The code is a reference to your saved mod package, not game code.</p><div id="vErr" style="width:100%"></div>
+ <button class="btn p" id="gen" style="min-height:56px;padding:14px 28px;font-size:17px">[ GENERATE MOD CODE ]</button>${st.code?`<p class="muted" style="margin:0">This draft already has code <b class="pix" style="font-size:11px">${esc(st.code)}</b>. Generating again saves your changes and keeps that code.</p>`:''}</div>`;
+ $('#gen').onclick=async()=>{const errs=validate(st,3);if(errs.length){$('#vErr').innerHTML=`<div class="errs" style="text-align:left"><b>Fix these before generating:</b>${errs.map(e=>`<a data-s="${e.step}" tabindex="0">Step ${e.step+1} · ${esc(e.msg)}</a>`).join('')}</div>`;$('#vErr').querySelectorAll('[data-s]').forEach(a=>a.onclick=()=>{B.step=+a.dataset.s;B.errs=Object.fromEntries(errs.filter(x=>x.step==B.step).map(x=>[x.field,x.msg]));B.persist();rerender();});Snd.play('err');return;}
+  const btn=$('#gen');btn.disabled=true;btn.textContent='Packaging…';
+  try{const isNew=!st.code;if(isNew){st.code=newCode();}st.updatedAt=now();if(!st.subId)st.subId='SUB-'+rid(10).toUpperCase();
+   const pkg=packageOf(st);pkg.status=S.drafts[st.id]&&S.drafts[st.id].status=='published'?'published':'draft';await saveDraft(pkg);if(isNew)await recordCode(st.code);
+   B.justMade=true;B.persist();Snd.play('success');rerender();}
+  catch(e){btn.disabled=false;btn.textContent='[ GENERATE MOD CODE ]';if(e&&e.message&&e.message!='readonly')toast('Could not save: '+e.message,'e');}};}
+function success(el,rerender){const st=B.st;
+ el.innerHTML=`<div class="card succ"><div class="burst">✓</div><h3 style="font-size:clamp(22px,3.4vw,32px)">YOUR MOD IS READY FOR SUBMISSION!</h3><p class="muted" style="max-width:62ch;margin:0">Your unique BLOXFORGE submission code has been generated. Head to <b>MODS → SUBMIT MOD</b> and enter your code to continue.</p>
+ <div class="code" id="codeBox">${esc(st.code)}</div><span class="muted" style="font-size:13px">Submission ID ${esc(st.subId)} · saved ${new Date(st.updatedAt).toLocaleString()}</span>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn p" id="sCopy">Copy Code</button><button class="btn" id="sRegen">Regenerate Code</button><button class="btn" id="sData">View Mod Data</button><button class="btn" id="sPkg">Download package (for BlockForge)</button><a class="btn" href="#home" id="sHome">Return to Home</a><a class="btn p" href="#submit" id="sSub">Go to Submission Page</a></div></div>`;
+ $('#sCopy').onclick=async()=>{try{await navigator.clipboard.writeText(st.code);toast('Code copied');}catch(e){const r=document.createRange();r.selectNodeContents($('#codeBox'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Copy blocked here: the code is selected, press Ctrl+C','w');}};
+ $('#sRegen').onclick=async()=>{const old=st.code;st.code=newCode();try{await saveDraft(packageOf(Object.assign({},st,{status:S.drafts[st.id]&&S.drafts[st.id].status||'draft'})));await BFX.recordCode(st.code,old);B.persist();toast('New code generated; the old code no longer works','w');success(el,rerender);}catch(e){st.code=old;}};
+ $('#sData').onclick=()=>BFXX.dataModal(packageOf(st));$('#sPkg').onclick=()=>BFXX.downloadPackage(packageOf(st));
+ const fin=()=>{B.justMade=false;B.reset();};$('#sHome').addEventListener('click',fin);$('#sSub').addEventListener('click',()=>{const c=st.code;fin();try{sessionStorage.setItem('bfx:lastcode',c);}catch(e){}});}
+window.BFXB.render=render;
+}
+
+{
+'use strict';
+const{S,$,$$,esc,toast,Snd,fmtN,ago,safeUrl,normCode,publishMod,unpublish,toggleLike,countDownload,addComment,delComment,addPost,delPost,saveProfile,deleteDraft,now}=BFX;
+const{B,TYPE,CATS,CAT_ICON,LOADERS,EDITIONS,icon,cardHTML,attrs,slug,previewModal}=BFXB;
+const NAV=[['home','HOME'],['mods','MODS'],['builder','MOD BUILDER'],['explore','EXPLORE'],['community','COMMUNITY'],['docs','DOCUMENTATION']];
+const stat=m=>({dl:S.dlCount(m.id),likes:S.likeCount(m.id)});
+const modCard=m=>cardHTML(m,Object.assign(stat(m),{link:'#mod-'+m.id}));
+const events=[];function note(t,link){events.unshift({t,link,at:now(),local:true});drawBell();}
+window.BFXN=note;
+
+const App={page:'home',arg:null,explore:{q:'',cat:'',ed:'',ld:'',sort:'new'},
+ go(p){this.render();},
+ route(){const h=(location.hash||'#home').slice(1);let p=h,arg=null;const m=h.match(/^mod-(.+)$/);if(m){p='mod';arg=m[1];}const c=h.match(/^explore-(.+)$/);if(c){p='explore';this.explore.cat=decodeURIComponent(c[1]).replace(/-/g,' ').replace(/\b\w/g,x=>x.toUpperCase()).replace('Quality Of Life','Quality of Life').replace(/^Ui$/,'UI');}
+  if(!PAGES[p])p='home';this.page=p;this.arg=arg;$('#mnav').classList.add('hide');$('#burger').setAttribute('aria-expanded','false');this.render();window.scrollTo(0,0);},
+ render(){const v=$('#view');drawNav();PAGES[this.page](v,this.arg);document.title=(this.page=='home'?'':(NAV.find(n=>n[0]==this.page)||[0,this.page.toUpperCase()])[1]+' · ')+'BLOXFORGE';},
+ refresh(key){drawNav();drawBell();if(key=='mode')drawMode();const p=this.page;
+  if(['pub','likes','dl','names'].includes(key)&&['home','explore','mod','community','profile','mods'].includes(p)){if(p=='mod'&&document.activeElement&&document.activeElement.id=='cmText')return this.patchMod();this.render();}
+  if(key=='comments'&&(p=='mod'||p=='community')){if(document.activeElement&&['cmText','postText'].includes(document.activeElement.id))return p=='mod'?this.patchMod():null;this.render();}
+  if(key=='posts'&&p=='community'&&!(document.activeElement&&document.activeElement.id=='postText'))this.render();
+  if(key=='drafts'&&(p=='mods'||p=='profile'||p=='submit'))this.render();},
+ patchMod(){const el=$('#cmList');if(el)el.innerHTML=commentsHTML(this.arg);}};
+window.App=App;
+function drawNav(){const p=App.page;const html=NAV.map(([k,n])=>`<a href="#${k}" class="${p==k||(p=='mod'&&k=='explore')||(p=='submit'&&k=='mods')?'on':''}" ${p==k?'aria-current="page"':''}>${n}</a>`).join('');$('#links').innerHTML=html;
+ $('#mnav').innerHTML=html+`<a href="#submit">SUBMIT MOD</a><a href="#profile">PROFILE</a><a href="#settings">SETTINGS</a>`;const n=(S.me&&S.me.name)||'?';$('#av').textContent=n.trim()[0]?n.trim()[0].toUpperCase():'?';}
+function drawMode(){$('#modeNote').textContent=S.mode=='shared'?'Mods you publish here are visible to everyone who can open this page.':S.mode=='local'?'Browser-only mode: your data is saved in this browser.':'';
+ if(S.mode=='local'&&location.protocol!='file:')BFX.banner('');}
+
+// ---------- notifications ----------
+function notifs(){const out=[...events];if(S.uid){const mine=S.mods.filter(m=>m.owner==S.uid);for(const m of mine){for(const c of S.commentsFor(m.id))if(c.by!=S.uid)out.push({t:`${S.name(c.by)||'Someone'} commented on ${m.info.name}: “${c.text.slice(0,60)}”`,link:'#mod-'+m.id,at:c.at});const l=S.likeCount(m.id);if(l)out.push({t:`${m.info.name} has ${l} like${l>1?'s':''}`,link:'#mod-'+m.id,at:m.publishedAt||0,soft:true});}}
+ return out.sort((a,b)=>b.at-a.at).slice(0,30);}
+function drawBell(){const seen=S.profile.seen||0;const n=notifs().filter(x=>!x.soft&&x.at>seen).length;const d=$('#bellDot');d.textContent=n>9?'9+':n;d.classList.toggle('hide',!n);if(!$('#notifPop').classList.contains('hide'))drawPop();}
+function drawPop(){const seen=S.profile.prevSeen||0;const list=notifs();$('#notifPop').innerHTML=`<h3>Notifications</h3>${list.length?list.map(x=>`<div class="ni ${x.at>seen&&!x.soft?'new':''}" data-l="${esc(x.link||'')}" tabindex="0">${esc(x.t)}<small>${x.at?ago(x.at):''}</small></div>`).join(''):'<p class="muted" style="padding:8px">No notifications yet. Comments and likes on your published mods will show up here.</p>'}`;
+ $('#notifPop').querySelectorAll('.ni').forEach(n=>n.onclick=()=>{if(n.dataset.l)location.hash=n.dataset.l;$('#notifPop').classList.add('hide');});}
+$('#bell').onclick=e=>{e.stopPropagation();const p=$('#notifPop');const open=p.classList.toggle('hide');if(!open){S.profile.prevSeen=S.profile.seen||0;drawPop();saveProfile({seen:now()}).catch(()=>{});drawBell();}};
+document.addEventListener('click',e=>{if(!e.target.closest('#notifPop'))$('#notifPop').classList.add('hide');});
+$('#burger').onclick=()=>{const m=$('#mnav');const open=m.classList.toggle('hide');$('#burger').setAttribute('aria-expanded',String(!open));};
+
+// ---------- hero animation ----------
+let heroStop=null;
+function hero(cv){if(heroStop)heroStop();const ctx=cv.getContext('2d');let W,H,raf;const dpr=Math.min(2,devicePixelRatio||1);const rm=matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('rm');
+ const resize=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);};resize();const ro=new ResizeObserver(resize);ro.observe(cv);
+ const R=(a,b)=>a+Math.random()*(b-a);const kinds=[['#55D66B','#7a5233','#5d3e27'],['#9aa3a8','#7d858a','#61686c'],['#d9c58e','#c1ad76','#a5925e'],['#4fd4c8','#3aa89e','#2e857d'],['#c28a4a','#9c6c36','#7d552a']];
+ const cubes=Array.from({length:Math.max(8,Math.min(22,Math.round(innerWidth/70)))},()=>({x:innerWidth>820?R(.58,1.05):R(-.05,1.05),y:R(-.1,1.1),z:R(.4,1.6),s:R(26,70),a:R(0,6.28),va:R(-.4,.4),vy:R(-.012,-.004),k:kinds[Math.random()<.45?0:Math.floor(R(1,5))]}));
+ const parts=Array.from({length:60},()=>({x:R(0,1),y:R(0,1),v:R(.01,.04),s:R(1.5,3.5)}));
+ const face=(pts,c)=>{ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(const p of pts.slice(1))ctx.lineTo(p[0],p[1]);ctx.closePath();ctx.fillStyle=c;ctx.fill();ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=1;ctx.stroke();};
+ const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+ const draw=(c,t)=>{const cx=c.x*W,cy=c.y*H,s=c.s/c.z;const a=c.a;const tilt=.55;
+  const P=(x,y,z)=>{const rx=x*Math.cos(a)-z*Math.sin(a),rz=x*Math.sin(a)+z*Math.cos(a);return[cx+rx*s,cy+(y+rz*tilt)*s*.9];};
+  const v=[[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1],[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1]].map(p=>P(p[0]*.5,p[1]*.5,p[2]*.5));
+  const sides=[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].map(f=>({f,z:f.reduce((s,i)=>{const p=[[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1],[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1]][i];return s+(p[0]*Math.sin(a)+p[2]*Math.cos(a));},0)}));
+  ctx.globalAlpha=Math.min(1,.35+.55/c.z);
+  for(const sd of sides.sort((p,q)=>p.z-q.z).slice(2)){const q=sd.f.map(i=>v[i]);const sh=sd.z>0?c.k[1]:c.k[2];face(q,sh);if(c.k==kinds[0]){face([q[0],q[1],lerp(q[1],q[2],.25),lerp(q[0],q[3],.25)],'#3fb257');}}
+  face([v[0],v[1],v[2],v[3]],c.k[0]);ctx.globalAlpha=1;};
+ let last=performance.now();
+ const frame=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;ctx.clearRect(0,0,W,H);
+  for(const p of parts){if(!rm)p.y-=p.v*dt*3;if(p.y<-.02){p.y=1.02;p.x=Math.random();}ctx.fillStyle=`rgba(85,214,107,${.25+.4*Math.sin(t/600+p.x*20)**2})`;ctx.fillRect(p.x*W,p.y*H,p.s,p.s);}
+  cubes.sort((a,b)=>b.z-a.z);for(const c of cubes){if(!rm){c.a+=c.va*dt;c.y+=c.vy*dt*2;if(c.y<-.15){c.y=1.15;c.x=innerWidth>820?R(.58,1.05):R(-.05,1.05);}}draw(c,t);}
+  if(!rm)raf=requestAnimationFrame(frame);};raf=requestAnimationFrame(frame);
+ heroStop=()=>{cancelAnimationFrame(raf);ro.disconnect();heroStop=null;};}
+
+// ---------- pages ----------
+const empty=(msg,cta)=>`<div class="card empty">${icon('block','icon')}<p style="margin:0">${msg}</p>${cta||''}</div>`;
+const PAGES={
+home(v){const mods=S.mods;const pub=mods.length;const creators=new Set(mods.map(m=>m.owner)).size;let dls=0,likes=0;for(const m of mods){dls+=S.dlCount(m.id);likes+=S.likeCount(m.id);}
+ const feat=mods.slice().sort((a,b)=>(S.likeCount(b.id)*3+S.dlCount(b.id))-(S.likeCount(a.id)*3+S.dlCount(a.id))).slice(0,6);const recent=mods.slice().sort((a,b)=>(b.publishedAt||0)-(a.publishedAt||0)).slice(0,6);const loading=!S.loaded.pub;
+ v.innerHTML=`<div class="hero"><canvas id="heroCv" aria-hidden="true"></canvas><div class="wrap in"><span class="tag">BUILD BEYOND THE BLOCKS.</span><h1>CREATE YOUR OWN <span>WORLD.</span></h1><p>Discover, create, and share custom Minecraft-inspired modifications with BLOXFORGE.<br><span class="muted">Your imagination. Your mods. Your world.</span></p><div class="row"><a class="btn p" href="#builder" style="min-height:52px;padding:12px 24px">START BUILDING</a><a class="btn" href="#explore" style="min-height:52px;padding:12px 24px">EXPLORE MODS</a></div></div></div>
+ <section><div class="wrap"><div class="stats">${[['Total Mods',pub],['Total Creators',creators],['Total Downloads',dls],['Total Community Likes',likes]].map(([n,x])=>`<div class="card stat"><b>${loading?'…':fmtN(x)}</b><span>${n}</span></div>`).join('')}</div><p class="muted" style="font-size:13px;margin:8px 0 0">Live counts from published mods on BLOXFORGE.</p></div></section>
+ <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Featured mods</h2><a class="btn sm" href="#explore">Browse all</a></div>${feat.length?`<div class="grid">${feat.map(modCard).join('')}</div>`:empty(loading?'Loading mods…':'No mods have been published yet. Yours could be the first one featured here.','<a class="btn p" href="#builder">Build the first mod</a>')}</div></section>
+ <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Recently added</h2></div>${recent.length?`<div class="grid">${recent.map(modCard).join('')}</div>`:empty('Newly published mods appear here.')}</div></section>
+ <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Popular categories</h2></div><div class="cats">${CATS.map(c=>{const n=mods.filter(m=>m.info.category==c||(m.extra||[]).includes(c)).length;return`<button class="card cat" data-c="${esc(c)}">${icon(CAT_ICON[c])}<span><b>${c}</b><small>${n} mod${n==1?'':'s'}</small></span></button>`;}).join('')}</div></div></section>
+ <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How it works</h2><a class="btn sm" href="#docs">Read the docs</a></div><div class="steps">${[['Choose your mod type','Sixteen types, from weapons and mobs to whole dimensions.'],['Upload your assets','Drag in PNG textures and icons; we check size and format.'],['Describe your mod','Explain the behaviour and fill in type-specific settings.'],['Generate your submission code','Your mod is packaged and saved with a unique BFX code.'],['Submit and publish','Enter the code under MODS → SUBMIT MOD to share it.']].map(([h,p])=>`<div class="card step"><h3>${h}</h3><p class="muted" style="margin:0">${p}</p></div>`).join('')}</div></div></section>`;
+ hero($('#heroCv'));v.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{App.explore.cat=b.dataset.c;location.hash='#explore';});},
+builder(v){if(heroStop)heroStop();BFXB.render(v);},
+mods(v){const drafts=Object.values(S.drafts).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+ v.innerHTML=`<section><div class="wrap"><div class="sh"><div><span class="tag">MODS</span><h2>My mods</h2></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn p" href="#submit">SUBMIT MOD</a><a class="btn" href="#builder">New mod</a><a class="btn" href="#explore">Browse all mods</a></div></div>
+ ${!S.loaded.drafts?empty('Loading your drafts…'):drafts.length?`<div class="scroll card"><table><thead><tr><th>Mod</th><th>Status</th><th>Code</th><th>Updated</th><th></th></tr></thead><tbody>${drafts.map(d=>`<tr><td><b>${esc(d.info.name)}</b><br><span class="muted">${esc(TYPE[d.type]?TYPE[d.type].n:d.type)} · v${esc(d.info.version)}</span></td><td><span class="chip ${d.status=='published'?'g':''}">${d.status=='published'?'Published':'Draft'}</span></td><td><code class="pix" style="font-size:10px">${esc(d.code||'—')}</code></td><td class="muted">${ago(d.updatedAt||0)}</td><td style="white-space:nowrap"><button class="btn sm" data-ed="${esc(d.id)}">Edit</button> ${d.status=='published'?`<a class="btn sm" href="#mod-${esc(d.id)}">View</a>`:`<button class="btn sm" data-sub="${esc(d.code)}">Submit</button>`} <button class="btn sm" data-dat="${esc(d.id)}">Data</button> <button class="btn sm d" data-del="${esc(d.id)}">Delete</button></td></tr>`).join('')}</tbody></table></div>`:empty("You haven't generated any mods yet.",'<a class="btn p" href="#builder">Open the Mod Builder</a>')}</div></section>`;
+ v.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{B.justMade=false;B.edit(S.drafts[b.dataset.ed]);});
+ v.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{try{sessionStorage.setItem('bfx:lastcode',b.dataset.sub);}catch(e){}location.hash='#submit';});
+ v.querySelectorAll('[data-dat]').forEach(b=>b.onclick=()=>BFXX.dataModal(S.drafts[b.dataset.dat]));
+ v.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Confirm delete';setTimeout(()=>{if(b.isConnected){b.textContent='Delete';delete b.dataset.armed;}},3500);return;}const d=S.drafts[b.dataset.del];if(d.status=='published')await unpublish(d.id);await deleteDraft(d.id);toast('Deleted '+d.info.name);});},
+submit(v){let pre='';try{pre=sessionStorage.getItem('bfx:lastcode')||'';}catch(e){}
+ v.innerHTML=`<section><div class="wrap" style="max-width:860px"><span class="tag">MODS → SUBMIT MOD</span><h2 style="font-size:clamp(26px,4vw,38px)">Submit your mod</h2><p class="muted">Enter the BFX code from the Mod Builder. Codes are checked for typos and matched to your saved drafts.</p>
+ <div class="card pane"><label class="f">Submission code<input type="text" id="code" placeholder="BFX-XXXX-XXXX-XXXX" value="${esc(pre)}" autocomplete="off" autocapitalize="characters" spellcheck="false" style="font:16px 'Press Start 2P',monospace;letter-spacing:1px;text-transform:uppercase"></label><button class="btn p" id="look">Find my mod</button></div><div id="found" style="margin-top:18px"></div></div></section>`;
+ const go=()=>{const raw=$('#code').value;const c=normCode(raw);const f=$('#found');if(!c){f.innerHTML=`<div class="errs">That doesn't look like a valid BFX code. Check for typos: codes look like BFX-7K92-PQ41-XM83.</div>`;Snd.play('err');return;}
+  const d=Object.values(S.drafts).find(x=>x.code==c);if(!d){f.innerHTML=`<div class="errs">No saved draft uses ${esc(c)}. Codes only work for the account and ${S.mode=='local'?'browser':'person'} that generated them. If you regenerated the code, use the newest one.</div>`;Snd.play('err');return;}
+  const main=d.assets.find(a=>a.primary)||d.assets[0];
+  f.innerHTML=`<div class="card pane"><div style="display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center"><div class="pixbg" style="border-radius:12px;aspect-ratio:1;display:grid;place-items:center">${main?`<img class="px" alt="" src="${esc(safeUrl(main.url))}" style="width:70%">`:''}</div><div><h3 style="font-size:24px">${esc(d.info.name)}</h3><p class="muted" style="margin:4px 0">${esc(TYPE[d.type].n)} · v${esc(d.info.version)} · ${esc(d.info.loaders.join(', '))}</p><p style="margin:0">${esc(d.info.short)}</p></div></div>
+   ${d.status=='published'?`<p class="chip g" style="justify-self:start">Already published</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#mod-${esc(d.id)}">View mod page</a><button class="btn p" id="repub">Publish latest changes</button><button class="btn d" id="unpub">Unpublish</button></div>`:
+   `<b>Before publishing, confirm:</b><label class="opt"><input type="checkbox" class="ck"> The textures and ideas are my own, or I have permission to use them.</label><label class="opt"><input type="checkbox" class="ck"> The description is accurate. A BLOXFORGE package is a design plus assets, not a compiled mod.</label><label class="opt"><input type="checkbox" class="ck"> I'm happy for other people to see, download and comment on it.</label><button class="btn p" id="pub" disabled>PUBLISH MOD</button>`}</div>`;
+  const pb=$('#pub');if(pb){const cks=f.querySelectorAll('.ck');cks.forEach(c=>c.onchange=()=>pb.disabled=![...cks].every(x=>x.checked));pb.onclick=()=>doPublish(d);}
+  const rp=$('#repub');if(rp)rp.onclick=()=>doPublish(d);const up=$('#unpub');if(up)up.onclick=async()=>{await unpublish(d.id);toast('Unpublished');go();};Snd.play('select');};
+ $('#look').onclick=go;$('#code').onkeydown=e=>{if(e.key=='Enter')go();};if(pre&&S.loaded.drafts)go();try{sessionStorage.removeItem('bfx:lastcode');}catch(e){}},
+explore(v){const E=App.explore;
+ v.innerHTML=`<section><div class="wrap"><div class="sh"><div><span class="tag">EXPLORE</span><h2>Explore mods</h2></div><span class="muted" id="cnt"></span></div>
+ <div class="filters card" style="padding:12px"><input type="search" id="q" placeholder="Search names, descriptions, tags, authors…" value="${esc(E.q)}" aria-label="Search mods"><select id="fc" aria-label="Category"><option value="">All categories</option>${CATS.map(c=>`<option ${E.cat==c?'selected':''}>${c}</option>`).join('')}</select><select id="fe" aria-label="Edition"><option value="">Any edition</option>${EDITIONS.map(c=>`<option ${E.ed==c?'selected':''}>${c}</option>`).join('')}</select><select id="fl" aria-label="Loader"><option value="">Any loader</option>${LOADERS.map(c=>`<option ${E.ld==c?'selected':''}>${c}</option>`).join('')}</select><select id="fs" aria-label="Sort"><option value="new">Newest</option><option value="likes">Most liked</option><option value="dl">Most downloaded</option><option value="az">A–Z</option></select></div>
+ <div id="res" style="margin-top:18px"></div></div></section>`;$('#fs').value=E.sort;
+ const draw=()=>{const q=E.q.trim().toLowerCase();let l=S.mods.filter(m=>(!E.cat||m.info.category==E.cat||(m.extra||[]).includes(E.cat))&&(!E.ed||m.info.edition==E.ed||m.info.edition=='Both')&&(!E.ld||m.info.loaders.includes(E.ld))&&(!q||[m.info.name,m.info.short,m.info.long,m.info.author,(m.info.tags||[]).join(' '),TYPE[m.type]?TYPE[m.type].n:''].join(' ').toLowerCase().includes(q)));
+  const s=E.sort;l.sort((a,b)=>s=='likes'?S.likeCount(b.id)-S.likeCount(a.id):s=='dl'?S.dlCount(b.id)-S.dlCount(a.id):s=='az'?a.info.name.localeCompare(b.info.name):(b.publishedAt||0)-(a.publishedAt||0));
+  $('#cnt').textContent=`${l.length} mod${l.length==1?'':'s'}`;$('#res').innerHTML=l.length?`<div class="grid">${l.map(modCard).join('')}</div>`:empty(!S.loaded.pub?'Loading mods…':S.mods.length?'No mods match these filters.':'No mods have been published yet.',S.mods.length?'<button class="btn" id="clr">Clear filters</button>':'<a class="btn p" href="#builder">Create one</a>');const c=$('#clr');if(c)c.onclick=()=>{Object.assign(E,{q:'',cat:'',ed:'',ld:''});App.render();};};
+ $('#q').oninput=e=>{E.q=e.target.value;draw();};[['fc','cat'],['fe','ed'],['fl','ld'],['fs','sort']].forEach(([id,k])=>$('#'+id).onchange=e=>{E[k]=e.target.value;draw();});draw();},
+mod(v,id){const m=S.mods.find(x=>x.id==id);if(!m){v.innerHTML=`<section><div class="wrap">${empty(S.loaded.pub?'This mod was not found. It may have been unpublished.':'Loading mod…','<a class="btn" href="#explore">Back to Explore</a>')}</div></section>`;return;}
+ const st=stat(m);const liked=!!(S.likes[S.uid]&&S.likes[S.uid].m&&S.likes[S.uid].m[m.id]);const main=m.assets.find(a=>a.primary)||m.assets[0];const mine=m.owner==S.uid;const r=m.behavior.fields.recipe;
+ v.innerHTML=`<section><div class="wrap"><a href="#explore" class="muted" style="text-decoration:none">← Explore</a><div class="mtop" style="margin-top:14px"><div><div class="im pixbg" id="bigIm">${main?`<img class="px" alt="${esc(m.info.name)}" src="${esc(safeUrl(main.url))}">`:icon(m.type,'icon')}</div><div class="thumbs">${m.assets.map((a,k)=>`<button class="${a==main?'on':''} pixbg" data-k="${k}" aria-label="Show ${esc(a.name)}"><img alt="" src="${esc(safeUrl(a.url))}"></button>`).join('')}</div></div>
+ <div style="display:grid;gap:14px"><div class="meta" style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip g">${esc(m.info.category)}</span>${(m.extra||[]).map(c=>`<span class="chip">${esc(c)}</span>`).join('')}<span class="chip">${esc(TYPE[m.type]?TYPE[m.type].n:m.type)}</span></div><h1 style="font-size:clamp(30px,5vw,48px)">${esc(m.info.name)}</h1><p class="muted" style="margin:0">by <b style="color:var(--ink)">${esc(m.info.author)}</b> · v${esc(m.info.version)} · published ${ago(m.publishedAt||0)}</p><p style="margin:0;font-size:18px">${esc(m.info.short)}</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn likebtn ${liked?'on':''}" id="like" aria-pressed="${liked}" data-silent="1">♥ ${liked?'Liked':'Like'} · ${st.likes}</button><button class="btn p" id="dlPkg">⬇ Download package</button><button class="btn" id="dlStarter">Starter code (.zip)</button><button class="btn" id="data">View data</button>${mine?`<button class="btn" id="edit">Edit</button><button class="btn d" id="unpub">Unpublish</button>`:''}${S.isOwner&&!mine?`<button class="btn d" id="mod">Remove (moderator)</button>`:''}</div>
+ <dl class="kv"><dt>Downloads</dt><dd>${st.dl}</dd><dt>Edition</dt><dd>${esc(m.info.edition)} · ${esc(m.info.mcVersion)}</dd><dt>Loaders</dt><dd>${esc(m.info.loaders.join(', '))}</dd><dt>Tags</dt><dd>${(m.info.tags||[]).map(t=>`<span class="chip">#${esc(t)}</span>`).join(' ')||'—'}</dd></dl></div></div>
+ <div class="two" style="margin-top:30px"><div style="display:grid;gap:18px"><div class="card pane"><h3>About this mod</h3><p style="white-space:pre-wrap;margin:0;color:#d3dcd2">${esc(m.info.long||m.info.short)}</p><h3>What it does</h3><p style="white-space:pre-wrap;margin:0;color:#d3dcd2">${esc(m.behavior.text)}</p></div>
+ <div class="card pane"><h3>Comments</h3>${S.canWrite?`<textarea id="cmText" maxlength="600" placeholder="Share feedback, ideas or a bug report…" style="min-height:80px"></textarea><button class="btn p" id="cmSend" style="justify-self:start">Post comment</button>`:'<p class="muted">Commenting needs Contributor access to this page.</p>'}<div id="cmList" style="display:grid;gap:10px">${commentsHTML(m.id)}</div></div></div>
+ <aside class="card sum"><b style="font:700 16px 'Space Grotesk'">Attributes</b><dl class="kv">${attrs(m).map(a=>`<dt>${esc(a[0].replace(/ \(.*/,''))}</dt><dd>${a[2]?`<span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${/^#[0-9a-f]{6}$/i.test(a[1])?a[1]:'#000'}"></span> `:''}${esc(a[1])}</dd>`).join('')}</dl>${Array.isArray(r)&&r.some(Boolean)?`<b>Crafting recipe</b><div class="recipe">${r.map(x=>`<div class="card" style="min-height:48px;display:grid;place-items:center;font-size:11px;padding:3px;text-align:center;overflow-wrap:anywhere">${esc(x||'·')}</div>`).join('')}</div>`:''}<div style="overflow:auto">${BFXB.tooltip(m)}</div></aside></div></div></section>`;
+ v.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{const a=m.assets[+b.dataset.k];$('#bigIm').innerHTML=`<img class="px" alt="" src="${esc(safeUrl(a.url))}">`;v.querySelectorAll('.thumbs button').forEach(x=>x.classList.toggle('on',x==b));});
+ $('#bigIm').onclick=()=>{const k=[...v.querySelectorAll('.thumbs button')].findIndex(x=>x.classList.contains('on'));previewModal(m.assets[Math.max(0,k)]);};
+ $('#like').onclick=async()=>{Snd.play('like');await toggleLike(m.id).catch(()=>{});};
+ $('#dlPkg').onclick=async()=>{if(await BFXX.downloadPackage(mine&&S.drafts[m.id]?S.drafts[m.id]:m))countDownload(m.id);};$('#dlStarter').onclick=async()=>{if(await BFXX.downloadStarter(m))countDownload(m.id);};$('#data').onclick=()=>BFXX.dataModal(m);
+ const ed=$('#edit');if(ed)ed.onclick=()=>{const d=S.drafts[m.id]||m;B.justMade=false;B.edit(d);};
+ const up=$('#unpub');if(up)up.onclick=async()=>{if(!up.dataset.a){up.dataset.a=1;up.textContent='Confirm unpublish';return;}await unpublish(m.id);toast('Unpublished — it is back in your drafts');location.hash='#mods';};
+ const md=$('#mod');if(md)md.onclick=async()=>{if(!md.dataset.a){md.dataset.a=1;md.textContent='Confirm removal';return;}await unpublish(m.id,m.owner);toast('Mod removed');location.hash='#explore';};
+ const cs=$('#cmSend');if(cs)cs.onclick=async()=>{const t=$('#cmText').value.trim();if(t.length<2)return toast('Write a comment first','w');cs.disabled=true;await addComment(m.id,t).catch(()=>{});$('#cmText').value='';cs.disabled=false;App.patchMod();};
+ bindCommentDel(v);},
+community(v){const mods=S.mods;const by={};for(const m of mods){const o=by[m.owner]||(by[m.owner]={n:0,dl:0,likes:0,author:m.info.author,last:0});o.n++;o.dl+=S.dlCount(m.id);o.likes+=S.likeCount(m.id);o.last=Math.max(o.last,m.publishedAt||0);}
+ const creators=Object.entries(by).sort((a,b)=>(b[1].likes*3+b[1].dl+b[1].n*5)-(a[1].likes*3+a[1].dl+a[1].n*5));const posts=S.allPosts();
+ const acts=[...mods.map(m=>({at:m.publishedAt||0,t:`${m.info.author} published ${m.info.name}`,l:'#mod-'+m.id})),...Object.keys(S.comments).flatMap(u=>((S.comments[u]&&S.comments[u].c)||[]).map(c=>{const m=mods.find(x=>x.id==c.modId);return m?{at:c.at,t:`${S.name(u)||'Someone'} commented on ${m.info.name}`,l:'#mod-'+m.id}:null;})).filter(Boolean)].sort((a,b)=>b.at-a.at).slice(0,12);
+ v.innerHTML=`<section><div class="wrap"><span class="tag">COMMUNITY</span><h2 style="font-size:clamp(26px,4vw,38px)">Community</h2><div class="two" style="margin-top:18px"><div style="display:grid;gap:18px">
+ <div class="card pane"><h3>Discussion board</h3>${S.canWrite?`<div class="fg"><select id="postTag" aria-label="Topic"><option>General</option><option>Showcase</option><option>Ideas</option><option>Help</option><option>Feedback</option></select></div><textarea id="postText" maxlength="1200" placeholder="Share a mod idea, ask for help, or show off what you're building…" style="min-height:90px"></textarea><button class="btn p" id="postSend" style="justify-self:start">Post</button>`:'<p class="muted">Posting needs Contributor access to this page.</p>'}
+ <div style="display:grid;gap:10px">${posts.length?posts.slice(0,60).map(p=>`<div class="card post"><div class="who"><span class="av">${esc((S.name(p.by)||'?')[0].toUpperCase())}</span><b>${esc(S.name(p.by)||'Creator')}</b><span class="chip">${esc(p.tag||'General')}</span><span class="muted" style="margin-left:auto;font-size:13px">${ago(p.at)}</span></div><p style="margin:0;white-space:pre-wrap">${esc(p.text)}</p>${p.by==S.uid?`<button class="btn sm d" data-dp="${esc(p.id)}" style="justify-self:start">Delete</button>`:''}</div>`).join(''):'<p class="muted">No posts yet. Start the conversation.</p>'}</div></div></div>
+ <aside style="display:grid;gap:18px"><div class="card pane"><h3>Top creators</h3>${creators.length?creators.slice(0,10).map(([u,o],k)=>`<div style="display:flex;gap:10px;align-items:center"><span class="pix" style="font-size:10px;color:var(--g);width:20px">${k+1}</span><span class="av">${esc((o.author||'?')[0].toUpperCase())}</span><span style="flex:1"><b>${esc(o.author)}</b><br><span class="muted" style="font-size:13px">${o.n} mod${o.n>1?'s':''} · ♥ ${o.likes} · ⬇ ${o.dl}</span></span></div>`).join(''):'<p class="muted" style="margin:0">Creators appear here once they publish.</p>'}</div>
+ <div class="card pane"><h3>Recent activity</h3>${acts.length?acts.map(a=>`<a href="${esc(a.l)}" style="text-decoration:none;color:var(--ink);display:grid"><span>${esc(a.t)}</span><span class="muted" style="font-size:12px">${ago(a.at)}</span></a>`).join(''):'<p class="muted" style="margin:0">Nothing yet.</p>'}</div></aside></div></div></section>`;
+ const ps=$('#postSend');if(ps)ps.onclick=async()=>{const t=$('#postText').value.trim();if(t.length<3)return toast('Write something first','w');ps.disabled=true;await addPost(t,$('#postTag').value).catch(()=>{});App.render();};
+ v.querySelectorAll('[data-dp]').forEach(b=>b.onclick=()=>delPost(b.dataset.dp));},
+docs(v){const sec=[['start','Getting started'],['types','Mod types'],['assets','Uploading assets'],['codes','Submission codes'],['publish','Publishing & editing'],['export','Packages & starter code'],['game','Play in BlockForge'],['data','Your data'],['faq','FAQ']];
+ v.innerHTML=`<section><div class="wrap side"><nav class="toc" aria-label="Documentation">${sec.map(([k,n])=>`<a href="#docs" data-j="${k}">${n}</a>`).join('')}</nav><article class="doc"><span class="tag">DOCUMENTATION</span><h1 style="font-size:clamp(30px,4vw,44px)">BLOXFORGE guide</h1>
+ <h2 id="d-start">Getting started</h2><p>BLOXFORGE turns a mod idea into a structured, shareable design. The Mod Builder walks you through six steps: <b>type → information → assets → behavior → preview → generate</b>. Your progress is kept on your device while you work, so you can close the page and come back.</p><ol><li>Open <a href="#builder">MOD BUILDER</a> and pick a mod type.</li><li>Fill in the information form. Fields marked <span style="color:var(--g)">*</span> are required.</li><li>Upload PNG textures and mark one as the main image (★).</li><li>Describe what the mod does and fill in the type settings.</li><li>Check every preview, then press <code>GENERATE MOD CODE</code>.</li><li>Go to <a href="#submit">MODS → SUBMIT MOD</a>, enter the code and publish.</li></ol>
+ <h2 id="d-types">Mod types</h2><p>Each type has its own settings that appear in step 4:</p><ul>${BFXB.TYPES.map(t=>`<li><b>${t.n}</b>: ${t.d} <span class="muted">Settings: ${t.f.map(f=>f.l.replace(/ \(.*/,'')).join(', ')}.</span></li>`).join('')}</ul>
+ <h2 id="d-assets">Uploading assets</h2><ul><li>PNG files only. The builder checks the file signature, not just the name.</li><li>Up to 12 assets per mod, each 4–2048 px and at most 2 MB (350 KB in browser-only mode).</li><li>Pixel-art textures are usually 16×16 or 32×32. You'll see a warning for sizes that aren't a power of two, or for item textures that aren't square.</li><li>Use <b>Replace</b> to swap a file without losing its type and main-image setting.</li></ul>
+ <h2 id="d-codes">Submission codes</h2><p>A code looks like <code>BFX-7K92-PQ41-XM83</code>. It's made of 11 random characters from an alphabet without look-alike letters, plus a check character, so typos are caught straight away. Every new code is checked against all known codes before it's issued.</p><p><b>A code is not game code.</b> It's a private reference to your saved mod package (configuration plus assets). Only you can use your codes. Regenerating a code retires the old one.</p>
+ <h2 id="d-publish">Publishing & editing</h2><p>Publishing copies your package to the public gallery, where people can like it, comment and download it. To update a mod, edit it from <a href="#mods">MODS</a>, generate again (your code stays the same), then press <b>Publish latest changes</b> on the submit page. Unpublishing returns it to your drafts.</p>
+ <h2 id="d-export">Packages & starter code</h2><p><b>Download package</b> gives you a JSON file with every setting and your PNG assets embedded. <b>Starter code</b> builds a ZIP project template for the loaders you chose: a Fabric (Java) skeleton, a Bedrock add-on (behavior and resource packs), or both. Item, weapon, tool, food, block and armor mods get registration code. Other types get a structured spec and a README listing what's left to implement. You still need to compile and test the result with your loader's toolchain.</p>
+ <h2 id="d-game">Playing your mod in BlockForge</h2><p>BlockForge is the companion voxel game. Open <b>Mod Submissions</b> from its title screen, pause menu or cheat menu, or type <code>/mods</code>. Enter your BFX code and attach the <code>.bloxforge.json</code> package you downloaded here. Items, weapons, tools, food, armor, potions, blocks and creatures become playable with your texture, stats and recipe. Other types are kept as designs.</p><p>Packages you download yourself (from the success screen, MODS → Data, or your own mod page) include your code, so the game can check them. Packages downloaded from other people's mods don't include a code and install without one.</p>
+ <h2 id="d-data">Your data</h2><p>${S.mode=='shared'?'Drafts are private to you. Published mods, likes, downloads, comments and posts are shared with everyone who can open this page. Uploaded images are stored with the page.':'This copy runs in browser-only mode: drafts, published mods, likes and comments are saved in this browser only. Clearing site data removes them, so use <b>Download package</b> to keep a copy.'}</p>
+ <h2 id="d-faq">FAQ</h2><h3>Is BLOXFORGE official?</h3><p>No. It's an independent fan tool for designing mods for block-building games. It isn't affiliated with Mojang or Microsoft.</p><h3>Why can't I upload sounds?</h3><p>The uploader accepts PNG images. Describe your sound in a Custom Sound mod and add the audio files in your own project.</p><h3>Can I collaborate?</h3><p>Use the Community board to find collaborators. Share your downloaded package with a teammate, who can import it into their own project.</p></article></div></section>`;
+ v.querySelectorAll('[data-j]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById('d-'+a.dataset.j).scrollIntoView({behavior:'smooth'});});},
+profile(v){const mine=S.mods.filter(m=>m.owner==S.uid);const drafts=Object.values(S.drafts);let likes=0,dls=0;for(const m of mine){likes+=S.likeCount(m.id);dls+=S.dlCount(m.id);}
+ v.innerHTML=`<section><div class="wrap"><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><span class="av" style="width:72px;height:72px;font-size:30px;border-radius:16px">${esc(((S.me&&S.me.name)||'?')[0].toUpperCase())}</span><div><span class="tag">PROFILE</span><h2 style="font-size:32px">${esc((S.me&&S.me.name)||'Guest')}</h2><p class="muted" style="margin:4px 0 0">${S.mode=='shared'?'Signed in with your Claude account. BLOXFORGE has no separate sign-up.':'Browser-only mode: your profile lives in this browser. No sign-up is needed.'}</p></div></div>
+ <div class="stats" style="margin:22px 0">${[['Published',mine.length],['Drafts',drafts.filter(d=>d.status!='published').length],['Likes received',likes],['Downloads',dls]].map(([n,x])=>`<div class="card stat"><b>${x}</b><span>${n}</span></div>`).join('')}</div>
+ <div class="card pane" style="max-width:560px"><label class="f">Default author name for new mods<input type="text" id="pAuthor" maxlength="40" value="${esc(S.profile.author||'')}" placeholder="${esc((S.me&&S.me.name)||'Your name')}"></label><button class="btn p" id="pSave" style="justify-self:start">Save</button></div>
+ <div class="sh" style="margin-top:28px"><h2>My published mods</h2><a class="btn sm" href="#mods">Manage</a></div>${mine.length?`<div class="grid">${mine.map(modCard).join('')}</div>`:empty('Nothing published yet.','<a class="btn p" href="#builder">Build a mod</a>')}</div></section>`;
+ $('#pSave').onclick=async()=>{await saveProfile({author:$('#pAuthor').value.trim()});toast('Profile saved');};},
+settings(v){const p=S.profile;v.innerHTML=`<section><div class="wrap" style="max-width:760px"><span class="tag">SETTINGS</span><h2 style="font-size:32px">Settings</h2><div class="card pane" style="margin-top:18px">
+ <label class="opt"><input type="checkbox" id="sSnd" ${p.sound!==false?'checked':''}> Sound effects</label><label class="opt"><input type="checkbox" id="sRm" ${p.reduceMotion?'checked':''}> Reduce motion (stops the animated background and transitions)</label>
+ <label class="f">Default mod loader for new mods<select id="sLd"><option value="">None</option>${LOADERS.map(l=>`<option ${p.loader==l?'selected':''}>${l}</option>`).join('')}</select></label>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" id="sSave">Save settings</button><button class="btn d" id="sWip">Clear Mod Builder progress</button></div></div>
+ <div class="card pane" style="margin-top:18px"><h3>Storage</h3><p class="muted" style="margin:0">${S.mode=='shared'?'Connected to shared storage: drafts are private to you; published mods, likes and comments are shared with everyone who can open this page.':'Browser-only mode: everything is saved in this browser. Download your packages to keep backups.'}</p>${S.mode!='shared'?'<button class="btn sm" id="sExport" style="justify-self:start">Export all my data (JSON)</button>':''}</div></div></section>`;
+ $('#sSave').onclick=async()=>{await saveProfile({sound:$('#sSnd').checked,reduceMotion:$('#sRm').checked,loader:$('#sLd').value});toast('Settings saved');};
+ $('#sWip').onclick=()=>{B.reset();toast('Builder progress cleared');};
+ const ex=$('#sExport');if(ex)ex.onclick=()=>BFXX.saveFile('bloxforge-backup.json',JSON.stringify({drafts:S.drafts,published:S.pub[S.uid]||{}},null,2));}};
+function commentsHTML(id){const cs=S.commentsFor(id);return cs.length?cs.map(c=>`<div class="card post"><div class="who"><span class="av">${esc((S.name(c.by)||'?')[0].toUpperCase())}</span><b>${esc(S.name(c.by)||'Creator')}</b><span class="muted" style="margin-left:auto;font-size:13px">${ago(c.at)}</span></div><p style="margin:0;white-space:pre-wrap">${esc(c.text)}</p>${c.by==S.uid?`<button class="btn sm d" data-dc="${esc(c.id)}" style="justify-self:start">Delete</button>`:''}</div>`).join(''):'<p class="muted" style="margin:0">No comments yet.</p>';}
+function bindCommentDel(v){v.addEventListener('click',e=>{const b=e.target.closest('[data-dc]');if(b)delComment(b.dataset.dc);});}
+async function doPublish(d){try{const m=await publishMod(d);await BFX.saveDraft(Object.assign({},d,{status:'published',publishedAt:m.publishedAt}));Snd.play('success');note(`Published ${d.info.name}`,'#mod-'+d.id);toast('Published! Your mod is live.');location.hash='#mod-'+d.id;}catch(e){}}
+// pack for publishing (strip private code)
+window.packForPublish=d=>{const m=JSON.parse(JSON.stringify(d));delete m.code;delete m.subId;m.status='published';m.publishedAt=(S.pub[S.uid]&&S.pub[S.uid].mods&&S.pub[S.uid].mods[d.id]&&S.pub[S.uid].mods[d.id].publishedAt)||now();m.updatedAt=now();return m;};
+addEventListener('hashchange',()=>App.route());
+}
+
+{
+'use strict';
+const{S,$,esc,toast,safeUrl,initData}=BFX;const{TYPE,slug}=BFXB;
+async function saveFile(name,data){
+ if(S.downloads){try{await S.downloads.save({filename:name,data});toast('Saved '+name);return true;}catch(e){if(e&&e.code=='declined')return false;if(e&&e.code=='host_unavailable'){toast('This app cannot save files. Open the page in a browser to download.','e');return false;}if(!['unavailable','not_granted','capability_disabled','capability_removed'].includes(e&&e.code)){toast('Download failed: '+((e&&e.message)||'error'),'e');return false;}}}
+ try{const blob=data instanceof Blob?data:new Blob([data],{type:name.endsWith('.json')?'application/json':'text/plain'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Downloading '+name);return true;}
+ catch(e){toast('Downloads are blocked here.','e');return false;}}
+async function assetBytes(a){const u=safeUrl(a.url);if(!u)return null;const r=await fetch(u);if(!r.ok)throw new Error('Could not load asset '+a.name);return new Uint8Array(await r.arrayBuffer());}
+const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s);};
+async function fullPackage(m){const p=JSON.parse(JSON.stringify(m));delete p.owner;p.schema='bloxforge.mod/1';p.exportedAt=new Date().toISOString();for(const a of p.assets){try{const b=await assetBytes(a);a.png_base64=b?b64(b):null;}catch(e){a.png_base64=null;}delete a.url;delete a.aid;}return p;}
+async function downloadPackage(m){try{const p=await fullPackage(m);return await saveFile(slug(m.info.name)+'-'+m.info.version+'.bloxforge.json',JSON.stringify(p,null,2));}catch(e){toast('Could not build package: '+e.message,'e');return false;}}
+// ---------- starter templates ----------
+const cls=s=>slug(s).split('_').map(w=>w[0].toUpperCase()+w.slice(1)).join('')||'Mod';
+const pkgName=a=>'com.'+(slug(a).replace(/_/g,'')||'author');
+function starterFiles(m){const id=slug(m.info.name),modid=('bfx_'+id).slice(0,60),C=cls(m.info.name),F=m.behavior.fields,t=m.type,i=m.info;const files={};const java=i.loaders.some(l=>['Fabric','Forge','NeoForge','Quilt'].includes(l))||i.edition!='Bedrock Edition'&&!i.loaders.includes('Bedrock Add-on');const bed=i.loaders.includes('Bedrock Add-on')||i.edition=='Bedrock Edition';
+ const itemish=['item','weapon','tool','food','armor','potion'].includes(t),blockish=t=='block';
+ const readme=[`# ${i.name}`,'',i.short,'',`Generated by BLOXFORGE from mod package ${m.id}.`,'','## What this is','This is a **starter template**: registration code, models, language entries and your textures. It is not a finished mod. Build and test it with your loader\'s toolchain before sharing it.','','## Behavior to implement',m.behavior.text,'','## Settings',...BFXB.attrs(m).map(a=>`- ${a[0]}: ${a[1]}`),'',Array.isArray(F.recipe)&&F.recipe.some(Boolean)?'## Recipe (3×3)\n'+[0,1,2].map(r=>'| '+F.recipe.slice(r*3,r*3+3).map(x=>x||' ').join(' | ')+' |').join('\n'):'','',!itemish&&!blockish?'## Next steps\nThis mod type needs custom code beyond simple registration. `mod-spec.json` holds every setting from BLOXFORGE as a reference for implementing it.':''].join('\n');
+ files['README.md']=readme;files['mod-spec.json']=JSON.stringify({id:modid,type:t,info:i,settings:F,behavior:m.behavior.text},null,2);
+ if(java){const P=pkgName(i.author),dir='fabric/src/main/java/'+P.replace(/\./g,'/')+'/'+id+'/';
+  files['fabric/fabric.mod.json']=JSON.stringify({schemaVersion:1,id:modid,version:i.version,name:i.name,description:i.short,authors:[i.author],environment:'*',entrypoints:{main:[`${P}.${id}.${C}Mod`]},depends:{fabricloader:'>=0.15.0','fabric-api':'*',minecraft:i.mcVersion.replace('.x','')+'.x'}},null,2);
+  files['fabric/gradle.properties']=`# Fill in versions for your target game version\nminecraft_version=1.20.1\nyarn_mappings=1.20.1+build.10\nloader_version=0.15.11\nfabric_version=0.92.2+1.20.1\nmod_version=${i.version}\nmaven_group=${P}\narchives_base_name=${modid}\n`;
+  files['fabric/build.gradle']=`plugins { id 'fabric-loom' version '1.6-SNAPSHOT' }\nversion = project.mod_version\ngroup = project.maven_group\ndependencies {\n  minecraft "com.mojang:minecraft:\${project.minecraft_version}"\n  mappings "net.fabricmc:yarn:\${project.yarn_mappings}:v2"\n  modImplementation "net.fabricmc:fabric-loader:\${project.loader_version}"\n  modImplementation "net.fabricmc.fabric-api:fabric-api:\${project.fabric_version}"\n}\n`;
+  let reg='';const n=x=>isNaN(+x)?0:+x;
+  if(t=='weapon')reg=`    // ${F.kind||'Sword'}: ${n(F.damage)} damage, ${n(F.speed)} attacks/s, ${n(F.durability)} durability\n    public static final Item ITEM = register("${id}", new SwordItem(new ${C}Material(), ${Math.max(0,Math.round(n(F.damage)-1))}, ${(n(F.speed)-4).toFixed(1)}f, new Item.Settings()));`;
+  else if(t=='tool')reg=`    // ${F.kind||'Pickaxe'}: mining level ${F.level||'Diamond'}, speed ${n(F.miningSpeed)}\n    public static final Item ITEM = register("${id}", new PickaxeItem(new ${C}Material(), 1, -2.8f, new Item.Settings()));`;
+  else if(t=='food')reg=`    public static final Item ITEM = register("${id}", new Item(new Item.Settings().maxCount(${n(F.stack)||64}).food(new FoodComponent.Builder().hunger(${n(F.hunger)||4}).saturationModifier(${(n(F.saturation)/Math.max(1,n(F.hunger))/2).toFixed(2)}f)${F.always?'.alwaysEdible()':''}.build())));`;
+  else if(t=='armor')reg=`    // Armor pieces: protection ${F.helmet}/${F.chest}/${F.legs}/${F.boots}. Implement an ArmorMaterial (see ${C}Material) for your game version.\n    public static final Item HELMET = register("${id}_helmet", new Item(new Item.Settings().maxCount(1)));`;
+  else if(blockish)reg=`    public static final Block BLOCK = Registry.register(Registries.BLOCK, new Identifier(MOD_ID, "${id}"), new Block(AbstractBlock.Settings.create().strength(${n(F.hardness)}f, ${n(F.resistance)}f).luminance(s -> ${n(F.light)|0})${F.tool&&F.tool!='Any'?'.requiresTool()':''}${F.transparent?'.nonOpaque()':''}));\n    public static final Item ITEM = register("${id}", new BlockItem(BLOCK, new Item.Settings()));`;
+  else if(itemish)reg=`    public static final Item ITEM = register("${id}", new Item(new Item.Settings().maxCount(${n(F.stack)||64})));`;
+  else reg=`    // ${TYPE[t].n}: see README.md and mod-spec.json for what to implement.`;
+  const imports=`import net.fabricmc.api.ModInitializer;\nimport net.minecraft.item.*;\nimport net.minecraft.block.*;\nimport net.minecraft.registry.Registries;\nimport net.minecraft.registry.Registry;\nimport net.minecraft.util.Identifier;\n`;
+  files[dir+C+'Mod.java']=`package ${P}.${id};\n\n${imports}\n/**\n * ${i.name} v${i.version} by ${i.author}\n * ${i.short}\n *\n * Starter template generated by BLOXFORGE. Behavior to implement:\n * ${m.behavior.text.replace(/\*\//g,'* /').split('\n').join('\n * ')}\n */\npublic class ${C}Mod implements ModInitializer {\n    public static final String MOD_ID = "${modid}";\n\n${reg}\n\n    static <T extends Item> T register(String name, T item) {\n        return Registry.register(Registries.ITEM, new Identifier(MOD_ID, name), item);\n    }\n\n    @Override\n    public void onInitialize() {\n        // TODO: add item groups, recipes, abilities and effects described in README.md\n    }\n}\n`;
+  if(t=='weapon'||t=='tool')files[dir+C+'Material.java']=`package ${P}.${id};\n\nimport net.minecraft.item.ToolMaterial;\nimport net.minecraft.recipe.Ingredient;\n\npublic class ${C}Material implements ToolMaterial {\n    public int getDurability() { return ${n(F.durability)||250}; }\n    public float getMiningSpeedMultiplier() { return ${n(F.miningSpeed)||8}f; }\n    public float getAttackDamage() { return 0f; }\n    public int getMiningLevel() { return ${['Wood','Stone','Iron','Diamond','Nether Steel'].indexOf(F.level||'Diamond')}; }\n    public int getEnchantability() { return ${n(F.enchant)||10}; }\n    public Ingredient getRepairIngredient() { return Ingredient.EMPTY; }\n}\n`;
+  const res='fabric/src/main/resources/assets/'+modid+'/';const lang={};lang[(blockish?'block.':'item.')+modid+'.'+id]=i.name;files[res+'lang/en_us.json']=JSON.stringify(lang,null,2);
+  if(itemish||blockish){files[res+'models/item/'+id+'.json']=JSON.stringify(blockish?{parent:modid+':block/'+id}:{parent:'item/'+(t=='weapon'||t=='tool'?'handheld':'generated'),textures:{layer0:modid+':item/'+id}},null,2);
+   if(blockish){files[res+'models/block/'+id+'.json']=JSON.stringify({parent:'block/cube_all',textures:{all:modid+':block/'+id}},null,2);files[res+'blockstates/'+id+'.json']=JSON.stringify({variants:{'':{model:modid+':block/'+id}}},null,2);}}
+  if(Array.isArray(F.recipe)&&F.recipe.some(Boolean)){const keys={};let ch=65;const rows=[0,1,2].map(r=>F.recipe.slice(r*3,r*3+3).map(x=>{if(!x)return' ';if(!keys[x])keys[x]=String.fromCharCode(ch++);return keys[x];}).join(''));const key={};for(const k in keys)key[keys[k]]={item:k.includes(':')?k:'minecraft:'+k};files['fabric/src/main/resources/data/'+modid+'/recipes/'+id+'.json']=JSON.stringify({type:'minecraft:crafting_shaped',pattern:rows,key,result:{item:modid+':'+id}},null,2);}
+  files._javaTex=res+'textures/'+(blockish?'block/':'item/')+id+'.png';}
+ if(bed){const uuid=()=>crypto.randomUUID?crypto.randomUUID():'00000000-0000-4000-8000-'+BFX.rid(12);const bpU=uuid(),rpU=uuid();const v=i.version.split('.').map(x=>parseInt(x)||0).concat([0,0,0]).slice(0,3);
+  files['bedrock/'+modid+'_BP/manifest.json']=JSON.stringify({format_version:2,header:{name:i.name+' BP',description:i.short,uuid:bpU,version:v,min_engine_version:[1,20,0]},modules:[{type:'data',uuid:uuid(),version:v}],dependencies:[{uuid:rpU,version:v}]},null,2);
+  files['bedrock/'+modid+'_RP/manifest.json']=JSON.stringify({format_version:2,header:{name:i.name+' RP',description:i.short,uuid:rpU,version:v,min_engine_version:[1,20,0]},modules:[{type:'resources',uuid:uuid(),version:v}]},null,2);
+  const ns='bfx:'+id;
+  if(itemish){const comp={'minecraft:icon':{texture:id},'minecraft:display_name':{value:i.name},'minecraft:max_stack_size':+(F.stack||(['weapon','tool','armor'].includes(t)?1:64))};if(t=='weapon')comp['minecraft:damage']=Math.round(+F.damage||5);if(t=='weapon'||t=='tool')comp['minecraft:durability']={max_durability:+F.durability||250};if(t=='food'){comp['minecraft:food']={nutrition:+F.hunger||4,saturation_modifier:(+F.saturation||5)/(+F.hunger||4)/2,can_always_eat:!!F.always};comp['minecraft:use_animation']='eat';comp['minecraft:use_modifiers']={use_duration:+F.eatTime||1.6};}
+   files['bedrock/'+modid+'_BP/items/'+id+'.json']=JSON.stringify({format_version:'1.20.50','minecraft:item':{description:{identifier:ns,menu_category:{category:t=='weapon'||t=='tool'?'equipment':'items'}},components:comp}},null,2);
+   files['bedrock/'+modid+'_RP/textures/item_texture.json']=JSON.stringify({resource_pack_name:modid,texture_name:'atlas.items',texture_data:{[id]:{textures:'textures/items/'+id}}},null,2);files._bedTex='bedrock/'+modid+'_RP/textures/items/'+id+'.png';}
+  if(blockish){files['bedrock/'+modid+'_BP/blocks/'+id+'.json']=JSON.stringify({format_version:'1.20.50','minecraft:block':{description:{identifier:ns,menu_category:{category:'construction'}},components:{'minecraft:destructible_by_mining':{seconds_to_destroy:+F.hardness||1},'minecraft:destructible_by_explosion':{explosion_resistance:+F.resistance||6},'minecraft:light_emission':+F.light||0,'minecraft:material_instances':{'*':{texture:id,render_method:F.transparent?'alpha_test':'opaque'}}}}},null,2);
+   files['bedrock/'+modid+'_RP/textures/terrain_texture.json']=JSON.stringify({resource_pack_name:modid,texture_name:'atlas.terrain',texture_data:{[id]:{textures:'textures/blocks/'+id}}},null,2);files._bedTex='bedrock/'+modid+'_RP/textures/blocks/'+id+'.png';}
+  files['bedrock/'+modid+'_RP/texts/en_US.lang']=`${blockish?'tile':'item'}.${ns}.name=${i.name}\n`;}
+ return files;}
+async function downloadStarter(m){if(!window.JSZip){toast('The ZIP library has not loaded yet. Check your connection and try again.','e');return false;}
+ try{const files=starterFiles(m);const zip=new JSZip();const root=slug(m.info.name)+'/';const main=m.assets.find(a=>a.primary)||m.assets[0];const mainBytes=main?await assetBytes(main).catch(()=>null):null;
+  for(const k in files){if(k.startsWith('_'))continue;zip.file(root+k,files[k]);}
+  if(mainBytes){if(files._javaTex)zip.file(root+files._javaTex,mainBytes);if(files._bedTex)zip.file(root+files._bedTex,mainBytes);}
+  for(const a of m.assets){const b=a==main?mainBytes:await assetBytes(a).catch(()=>null);if(b)zip.file(root+'assets/'+a.name.replace(/[^\w.\-]/g,'_'),b);}
+  const blob=await zip.generateAsync({type:'blob'});return await saveFile(slug(m.info.name)+'-starter.zip',blob);}catch(e){toast('Could not build the starter project: '+e.message,'e');return false;}}
+function dataModal(m){const md=document.createElement('div');md.className='modal';const pub=JSON.parse(JSON.stringify(m));delete pub.owner;const files=starterFiles(m);const names=Object.keys(files).filter(k=>!k.startsWith('_'));
+ md.innerHTML=`<div class="card"><div class="mh"><h3>Mod data · ${esc(m.info.name)}</h3><button class="btn sm" data-x>Close</button></div><div class="tabs"><button class="on" data-t="json">Package JSON</button>${names.map((n,k)=>`<button data-t="f${k}">${esc(n.split('/').pop())}</button>`).join('')}</div><div class="muted" id="fp" style="font-size:13px">bloxforge.mod/1 · configuration and asset references</div><pre id="pre"></pre><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="cp">Copy</button><button class="btn p" id="dj">Download package</button><button class="btn" id="dz">Download starter code (.zip)</button></div></div>`;
+ const show=t=>{const txt=t=='json'?JSON.stringify(pub,null,2):files[names[+t.slice(1)]];md.querySelector('#pre').textContent=txt;md.querySelector('#fp').textContent=t=='json'?'bloxforge.mod/1 · configuration and asset references (assets are embedded when you download)':names[+t.slice(1)]+' · starter template';md.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==t));};show('json');
+ md.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>show(b.dataset.t));
+ md.querySelector('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(md.querySelector('#pre').textContent);toast('Copied');}catch(e){toast('Copy is blocked here: select the text and copy it manually','w');}};
+ md.querySelector('#dj').onclick=()=>downloadPackage(m);md.querySelector('#dz').onclick=()=>downloadStarter(m);
+ md.onclick=e=>{if(e.target==md||e.target.dataset.x!==undefined)md.remove();};$('#modal').appendChild(md);}
+window.BFXX={dataModal,downloadPackage,downloadStarter,saveFile,starterFiles};
+// ---------- boot ----------
+App.route();initData();
+}
+
+</script>
+</body></html>

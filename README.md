@@ -30,4 +30,4 @@ The game lives in [`/game`](https://pronooby350-blip.github.io/bloxforge/game/).
 
 - **Install it as an app:** open the game in Chrome or Edge and click *Install as App* on the main menu (or the install icon in the address bar). It then opens in its own window and works offline.
 - **Multiplayer:** Main menu → *Multiplayer*, or Pause → *Open to Multiplayer*. Share the 6-letter code; up to 8 players. Block edits, chat (press T), time, weather, PvP and installed mods are shared. Mobs are simulated on each player's own device.
-- **Mods:** mods made on this site in the same browser can be installed in the game with just their BFX code (Mod Submissions screen).
+- **Mods:** in the game, open **Mods → Make a Mod**: pick a type, draw a 16×16 picture, tap a few choices, done. To share, click **Download** to get a `.bfmod` file. Friends add it with **Mods → Add a Mod File**, or by dragging the file onto the game (if they installed the app, double-clicking the file opens it in the game). No codes needed.
